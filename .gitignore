@@ -1,0 +1,64 @@
+# Raw competition data (never commit original files)
+data/raw/
+
+# Archives & compressed files
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.bz2
+*.rar
+*.7z
+
+# Local databases
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite
+*.sqlite3
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# Secrets & local configuration
+.env
+.env.*
+*.pem
+*.key
+*.crt
+secrets.toml
+.streamlit/secrets.toml
+
+# Python & tooling caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.coverage
+htmlcov/
+
+# Jupyter caches
+.ipynb_checkpoints/
+
+# Build / distribution artifacts
+build/
+dist/
+*.egg-info/
+
+# OS & editor files
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
