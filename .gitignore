@@ -1,6 +1,9 @@
 # Raw competition data (never commit original files)
 data/raw/
 
+# Generated cleaned data outputs (reproducible via src/clean_data.py)
+data/cleaned/
+
 # Archives & compressed files
 *.zip
 *.tar
