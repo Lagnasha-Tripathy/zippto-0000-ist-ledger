@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440">
+<rect x="0" y="0" width="960" height="440" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="36" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Experiment Randomization &amp; Balance Exploration (Assigned Users)</text>
+<text x="36" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">All 42,000 assigned customers retained (assigned 2026-09-28). SRM check chi-square p = 0.3389. No causal lift calculated in Phase 3.</text>
+<line x1="78" y1="338.0" x2="368" y2="338.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="70" y="342.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">0</text>
+<line x1="78" y1="279.0" x2="368" y2="279.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="70" y="283.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">7,500</text>
+<line x1="78" y1="220.0" x2="368" y2="220.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="70" y="224.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">15,000</text>
+<line x1="78" y1="161.0" x2="368" y2="161.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="70" y="165.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">22,500</text>
+<line x1="78" y1="102.0" x2="368" y2="102.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="70" y="106.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">30,000</text>
+<text x="223.0" y="90" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Assigned Customers by Group</text>
+<line x1="78" y1="172.8" x2="368" y2="172.8" stroke="#D97706" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="366" y="167.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#D97706">50% target (21,000)</text>
+<rect x="112.8" y="173.6" width="75.4" height="164.4" rx="2" fill="#64748B"/>
+<text x="150.5" y="165.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">20,902</text>
+<text x="150.5" y="191.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#FFFFFF">49.77%</text>
+<text x="150.5" y="358" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">control</text>
+<rect x="257.8" y="172.0" width="75.4" height="166.0" rx="2" fill="#4F46E5"/>
+<text x="295.5" y="164.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">21,098</text>
+<text x="295.5" y="190.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#FFFFFF">50.23%</text>
+<text x="295.5" y="358" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">free_delivery</text>
+<line x1="78" y1="338" x2="368" y2="338" stroke="#64748B" stroke-width="1.2"/>
+<line x1="78" y1="102" x2="78" y2="338" stroke="#64748B" stroke-width="1.2"/>
+<line x1="445" y1="338.0" x2="925" y2="338.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="437" y="342.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">0%</text>
+<line x1="445" y1="279.0" x2="925" y2="279.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="437" y="283.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">10%</text>
+<line x1="445" y1="220.0" x2="925" y2="220.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="437" y="224.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">20%</text>
+<line x1="445" y1="161.0" x2="925" y2="161.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="437" y="165.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">30%</text>
+<line x1="445" y1="102.0" x2="925" y2="102.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="437" y="106.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">40%</text>
+<text x="685.0" y="90" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">City Composition Within Each Group (%)</text>
+<rect x="469.4" y="137.0" width="33.6" height="201.0" rx="2" fill="#64748B"/>
+<rect x="507.0" y="135.1" width="33.6" height="202.9" rx="2" fill="#4F46E5"/>
+<text x="486.2" y="132.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#0F172A">34.1%</text>
+<text x="523.8" y="130.1" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#4F46E5">34.4%</text>
+<text x="505.0" y="358" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#0F172A">Bengaluru</text>
+<rect x="589.4" y="230.8" width="33.6" height="107.2" rx="2" fill="#64748B"/>
+<rect x="627.0" y="233.7" width="33.6" height="104.3" rx="2" fill="#4F46E5"/>
+<text x="606.2" y="225.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#0F172A">18.2%</text>
+<text x="643.8" y="228.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#4F46E5">17.7%</text>
+<text x="625.0" y="358" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#0F172A">Gurugram</text>
+<rect x="709.4" y="232.7" width="33.6" height="105.3" rx="2" fill="#64748B"/>
+<rect x="747.0" y="233.7" width="33.6" height="104.3" rx="2" fill="#4F46E5"/>
+<text x="726.2" y="227.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#0F172A">17.9%</text>
+<text x="763.8" y="228.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#4F46E5">17.7%</text>
+<text x="745.0" y="358" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#0F172A">Hyderabad</text>
+<rect x="829.4" y="161.5" width="33.6" height="176.5" rx="2" fill="#64748B"/>
+<rect x="867.0" y="159.4" width="33.6" height="178.6" rx="2" fill="#4F46E5"/>
+<text x="846.2" y="156.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#0F172A">29.9%</text>
+<text x="883.8" y="154.4" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#4F46E5">30.3%</text>
+<text x="865.0" y="358" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#0F172A">Mumbai</text>
+<line x1="445" y1="338" x2="925" y2="338" stroke="#64748B" stroke-width="1.2"/>
+<line x1="445" y1="102" x2="445" y2="338" stroke="#64748B" stroke-width="1.2"/>
+<rect x="575" y="378" width="12" height="12" rx="2" fill="#64748B"/>
+<text x="593" y="388" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#0F172A">control</text>
+<rect x="675" y="378" width="12" height="12" rx="2" fill="#4F46E5"/>
+<text x="693" y="388" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#0F172A">free_delivery</text>
+<text x="36" y="426" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748B">Source: Zippto Night Owl v1.1 cleaned customers_experiment.parquet (n = 42,000, incl. zero-order users).</text>
+</svg>

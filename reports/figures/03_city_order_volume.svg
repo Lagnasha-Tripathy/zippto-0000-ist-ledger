@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="410" viewBox="0 0 860 410">
+<rect x="0" y="0" width="860" height="410" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="36" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">City-Wise Delivered Order Volume — Post-Launch (IST)</text>
+<text x="36" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Stacked Day vs Night Owl delivered orders (2026-09-28 to 2026-11-22; 7 stores per city: 4 night-enabled, 3 day-only)</text>
+<line x1="78" y1="342.0" x2="824" y2="342.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="68" y="346.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">0</text>
+<line x1="78" y1="290.8" x2="824" y2="290.8" stroke="#E2E8F0" stroke-width="1"/>
+<text x="68" y="294.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">16,000</text>
+<line x1="78" y1="239.6" x2="824" y2="239.6" stroke="#E2E8F0" stroke-width="1"/>
+<text x="68" y="243.6" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">32,000</text>
+<line x1="78" y1="188.4" x2="824" y2="188.4" stroke="#E2E8F0" stroke-width="1"/>
+<text x="68" y="192.4" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">48,000</text>
+<line x1="78" y1="137.2" x2="824" y2="137.2" stroke="#E2E8F0" stroke-width="1"/>
+<text x="68" y="141.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">64,000</text>
+<line x1="78" y1="86.0" x2="824" y2="86.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="68" y="90.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">80,000</text>
+<rect x="120.9" y="186.2" width="100.7" height="155.8" fill="#0D9488"/>
+<rect x="120.9" y="154.0" width="100.7" height="32.2" fill="#4F46E5"/>
+<text x="171.2" y="146.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">58,749</text>
+<text x="171.2" y="174.1" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">10,070</text>
+<text x="171.2" y="268.1" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#FFFFFF">48,679</text>
+<text x="171.2" y="362" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Bengaluru</text>
+<rect x="307.4" y="200.1" width="100.7" height="141.9" fill="#0D9488"/>
+<rect x="307.4" y="171.4" width="100.7" height="28.7" fill="#4F46E5"/>
+<text x="357.8" y="163.4" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">53,326</text>
+<text x="357.8" y="189.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">8,973</text>
+<text x="357.8" y="275.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#FFFFFF">44,353</text>
+<text x="357.8" y="362" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Mumbai</text>
+<rect x="493.9" y="259.5" width="100.7" height="82.5" fill="#0D9488"/>
+<rect x="493.9" y="242.8" width="100.7" height="16.8" fill="#4F46E5"/>
+<text x="544.2" y="234.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">31,009</text>
+<text x="544.2" y="255.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">5,239</text>
+<text x="544.2" y="304.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#FFFFFF">25,770</text>
+<text x="544.2" y="362" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Gurugram</text>
+<rect x="680.4" y="260.1" width="100.7" height="81.9" fill="#0D9488"/>
+<rect x="680.4" y="243.9" width="100.7" height="16.2" fill="#4F46E5"/>
+<text x="730.8" y="235.9" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">30,642</text>
+<text x="730.8" y="256.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">5,061</text>
+<text x="730.8" y="305.1" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#FFFFFF">25,581</text>
+<text x="730.8" y="362" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Hyderabad</text>
+<line x1="78" y1="342" x2="824" y2="342" stroke="#64748B" stroke-width="1.2"/>
+<line x1="78" y1="86" x2="78" y2="342" stroke="#64748B" stroke-width="1.2"/>
+<rect x="78" y="68" width="12" height="12" rx="2" fill="#0D9488"/>
+<text x="96" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#0F172A">Day Delivered Orders</text>
+<rect x="253" y="68" width="12" height="12" rx="2" fill="#4F46E5"/>
+<text x="271" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#0F172A">Night Owl Delivered Orders (00:00-03:59 IST)</text>
+<text x="18" y="214.0" transform="rotate(-90 18 214.0)" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Delivered Orders</text>
+<text x="36" y="396" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748B">Source: Zippto Night Owl v1.1 cleaned delivered_orders.parquet (post-launch n = 173,726). Exploratory volume only (not Q2 net GMV).</text>
+</svg>
