@@ -1,0 +1,295 @@
+{
+  "generated_at_utc": "2026-12-24T08:45:52.626140+00:00",
+  "timezone": "Asia/Kolkata",
+  "launch_timestamp_ist": "2026-09-28 00:00:00+05:30",
+  "raw_orders_sha256": "edc4f4fe34450a0651fdc2e34a60a2aca5d440c7de36e5461391f58b191b643a",
+  "completed_questions": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q5",
+    "Q8",
+    "Q9",
+    "Q10",
+    "Q11"
+  ],
+  "reserved_for_phase_5": [
+    "Q6",
+    "Q7",
+    "Q12"
+  ],
+  "questions": {
+    "Q1": {
+      "status": "completed",
+      "question": "How many delivered orders are there after cleaning (all 16 weeks)?",
+      "scope": "2026-08-03 to 2026-11-22 IST (all 16 weeks), cleaned delivered orders (deduplicated, non-test)",
+      "unit": "orders",
+      "delivered_orders": 316981,
+      "date_min_ist": "2026-08-03",
+      "date_max_ist": "2026-11-22"
+    },
+    "Q2": {
+      "status": "completed",
+      "question": "What is the net GMV (GMV minus refunds) by city since launch? Rank the cities.",
+      "scope": ">= 2026-09-28 00:00:00+05:30 IST, delivered orders with refunds linked via -R and attributed to parent order timestamp",
+      "unit": "INR",
+      "formula": "net_gmv = sum(delivered.gmv) + sum(refunds.refund_gmv) = sum(delivered.gmv) - sum(abs(refunds.refund_gmv))",
+      "by_city_ranked": [
+        {
+          "city": "Bengaluru",
+          "delivered_orders": 58749,
+          "gross_gmv_inr": 32768928.7,
+          "refunded_gmv_inr": 645156.96,
+          "signed_refund_gmv_inr": -645156.96,
+          "net_gmv_inr": 32123771.74,
+          "refund_order_count": 1918,
+          "rank": 1
+        },
+        {
+          "city": "Mumbai",
+          "delivered_orders": 53326,
+          "gross_gmv_inr": 29750190.0,
+          "refunded_gmv_inr": 586162.51,
+          "signed_refund_gmv_inr": -586162.51,
+          "net_gmv_inr": 29164027.49,
+          "refund_order_count": 1780,
+          "rank": 2
+        },
+        {
+          "city": "Gurugram",
+          "delivered_orders": 31009,
+          "gross_gmv_inr": 17351666.92,
+          "refunded_gmv_inr": 334294.26,
+          "signed_refund_gmv_inr": -334294.26,
+          "net_gmv_inr": 17017372.66,
+          "refund_order_count": 1003,
+          "rank": 3
+        },
+        {
+          "city": "Hyderabad",
+          "delivered_orders": 30642,
+          "gross_gmv_inr": 17133019.82,
+          "refunded_gmv_inr": 317167.3,
+          "signed_refund_gmv_inr": -317167.3,
+          "net_gmv_inr": 16815852.52,
+          "refund_order_count": 976,
+          "rank": 4
+        }
+      ],
+      "overall": {
+        "delivered_orders": 173726,
+        "gross_gmv_inr": 97003805.44,
+        "refunded_gmv_inr": 1882781.03,
+        "net_gmv_inr": 95121024.41,
+        "refund_order_count": 5677
+      },
+      "sensitivity_event_time_refund_attribution": [
+        {
+          "city": "Bengaluru",
+          "gross_gmv_inr": 32768928.7,
+          "event_time_refunded_gmv_inr": 649039.95,
+          "event_time_net_gmv_inr": 32119888.75,
+          "diff_vs_primary_inr": -3882.989999998361,
+          "rank": 1
+        },
+        {
+          "city": "Mumbai",
+          "gross_gmv_inr": 29750190.0,
+          "event_time_refunded_gmv_inr": 589165.4099999999,
+          "event_time_net_gmv_inr": 29161024.59,
+          "diff_vs_primary_inr": -3002.89999999851,
+          "rank": 2
+        },
+        {
+          "city": "Gurugram",
+          "gross_gmv_inr": 17351666.92,
+          "event_time_refunded_gmv_inr": 337752.9,
+          "event_time_net_gmv_inr": 17013914.020000003,
+          "diff_vs_primary_inr": -3458.6399999968708,
+          "rank": 3
+        },
+        {
+          "city": "Hyderabad",
+          "gross_gmv_inr": 17133019.82,
+          "event_time_refunded_gmv_inr": 320038.93,
+          "event_time_net_gmv_inr": 16812980.89,
+          "diff_vs_primary_inr": -2871.629999998957,
+          "rank": 4
+        }
+      ]
+    },
+    "Q3": {
+      "status": "completed",
+      "question": "What share of orders since launch are night orders (%)?",
+      "scope": ">= 2026-09-28 00:00:00+05:30 IST, cleaned delivered orders",
+      "unit": "percent",
+      "formula": "100 * night_delivered_orders / total_delivered_orders_since_launch",
+      "night_orders": 29343,
+      "day_orders": 144383,
+      "total_orders_since_launch": 173726,
+      "night_share_pct": 16.890390615106547,
+      "day_share_pct": 83.10960938489346
+    },
+    "Q4": {
+      "status": "completed",
+      "question": "What is the average order value (GMV) of night orders and of day orders since launch?",
+      "scope": ">= 2026-09-28 00:00:00+05:30 IST, cleaned delivered orders (gross GMV before discounts & refunds)",
+      "unit": "INR",
+      "formula": "sum(delivered.gmv) / count(delivered.order_id)",
+      "night": {
+        "orders": 29343,
+        "gross_gmv_inr": 13940154.26,
+        "aov_gross_gmv_inr": 475.07597246361996
+      },
+      "day": {
+        "orders": 144383,
+        "gross_gmv_inr": 83063651.18,
+        "aov_gross_gmv_inr": 575.3007707278558
+      },
+      "overall_since_launch_aov_gross_gmv_inr": 558.3724108078238
+    },
+    "Q5": {
+      "status": "completed",
+      "question": "What is the on-time % (delivered within the promised minutes) for night and for day orders since launch?",
+      "scope": ">= 2026-09-28 00:00:00+05:30 IST, cleaned delivered orders",
+      "unit": "percent",
+      "formula": "100 * count(delivered_minutes <= promised_minutes) / count(order_id)",
+      "night": {
+        "promised_minutes": 15,
+        "orders": 29343,
+        "on_time_orders": 23566,
+        "late_orders": 5777,
+        "exact_boundary_orders": 2539,
+        "on_time_pct": 80.31216985311659,
+        "sensitivity_strict_lt_pct": 71.65933953583477
+      },
+      "day": {
+        "promised_minutes": 10,
+        "orders": 144383,
+        "on_time_orders": 96136,
+        "late_orders": 48247,
+        "exact_boundary_orders": 15823,
+        "on_time_pct": 66.58401612378188,
+        "sensitivity_strict_lt_pct": 55.62496969864873
+      }
+    },
+    "Q6": {
+      "status": "reserved_for_phase_5",
+      "question": "What is the contribution margin per order for night and for day orders since launch (net revenue after discounts, minus rider cost, packaging and night store cost, including store-nights with no orders)?",
+      "value": null,
+      "reason": "Requires unit economics & cost allocation modeling reserved for Phase 5."
+    },
+    "Q7": {
+      "status": "reserved_for_phase_5",
+      "question": "Which city has the most negative contribution margin per night order?",
+      "value": null,
+      "reason": "Requires city-level unit economics & fixed night store cost allocation reserved for Phase 5."
+    },
+    "Q8": {
+      "status": "completed",
+      "question": "What is the night repeat rate: of customers with at least one night order since launch, what % placed 2 or more?",
+      "scope": ">= 2026-09-28 00:00:00+05:30 IST, cleaned delivered night orders (00:00-03:59 IST)",
+      "unit": "percent",
+      "formula": "100 * count(customers with >=2 night orders) / count(customers with >=1 night order)",
+      "customers_with_ge1_night_order": 8968,
+      "customers_with_eq1_night_order": 1281,
+      "customers_with_ge2_night_orders": 7687,
+      "night_repeat_rate_pct": 85.71587867975022
+    },
+    "Q9": {
+      "status": "completed",
+      "question": "What is the refund rate (refunded GMV as % of GMV) for night and for day orders since launch?",
+      "scope": ">= 2026-09-28 00:00:00+05:30 IST, delivered orders with refunds linked via -R and attributed to parent order timestamp",
+      "unit": "percent",
+      "formula": "100 * sum(abs(refunds.refund_gmv)) / sum(delivered.gmv)",
+      "night": {
+        "gross_gmv_inr": 13940154.26,
+        "refunded_gmv_inr": 378998.28,
+        "refund_rate_pct": 2.718752410706824,
+        "refund_order_count": 1357,
+        "secondary_refund_order_share_pct": 4.624612343659476
+      },
+      "day": {
+        "gross_gmv_inr": 83063651.18,
+        "refunded_gmv_inr": 1503782.75,
+        "refund_rate_pct": 1.8103980846462955,
+        "refund_order_count": 4320,
+        "secondary_refund_order_share_pct": 2.992041999404362
+      },
+      "overall_since_launch_refund_rate_pct": 1.940935225643865,
+      "sensitivity_event_time_refund_attribution": {
+        "night_refund_count": 1485,
+        "night_refunded_gmv_inr": 517112.52,
+        "night_refund_rate_pct": 3.7095179174868043,
+        "day_refund_count": 4225,
+        "day_refunded_gmv_inr": 1378884.67,
+        "day_refund_rate_pct": 1.6600337818186428
+      }
+    },
+    "Q10": {
+      "status": "completed",
+      "question": "How many duplicate order rows did you remove?",
+      "scope": "Raw orders.csv (340,249 rows) deduplicated on order_id",
+      "unit": "rows",
+      "primary_total_duplicate_order_id_rows_removed": 3702,
+      "nontest_duplicate_order_id_rows_removed": 3685,
+      "test_duplicate_order_id_rows_removed": 17,
+      "exact_full_row_duplicates_subset": 1133,
+      "cross_format_or_city_variant_duplicates": 2569,
+      "by_status": {
+        "CANCELLED": 102,
+        "DELIVERED": 3477,
+        "REFUNDED": 123
+      },
+      "ambiguity_note": "Primary reports 3,702 total duplicate order_id rows removed (including 17 test duplicate rows); 3,685 non-test duplicates reported alongside."
+    },
+    "Q11": {
+      "status": "completed",
+      "question": "How many raw rows have timestamps stamped in UTC?",
+      "scope": "Raw orders.csv (340,249 rows, including duplicates, cancelled, refunded, and test rows)",
+      "unit": "rows",
+      "raw_utc_rows_ending_with_z": 102224,
+      "raw_utc_rows_legacy_pos": 102224,
+      "raw_ist_rows_app": 238025,
+      "raw_total_rows": 340249,
+      "raw_utc_by_status": {
+        "CANCELLED": 2644,
+        "DELIVERED": 96584,
+        "REFUNDED": 2996
+      },
+      "raw_utc_test_rows": 254
+    },
+    "Q12": {
+      "status": "reserved_for_phase_5",
+      "question": "Experiment: how many night orders per assigned user did the free-delivery group and the control group place since launch, and what is the % lift?",
+      "value": null,
+      "reason": "Requires statistical experiment readout, confidence intervals, and covariate-adjusted sensitivity analysis reserved for Phase 5."
+    }
+  },
+  "experiment_population_preserved": {
+    "total_assigned_customers": 42000,
+    "group_counts": {
+      "free_delivery": 21098,
+      "control": 20902
+    },
+    "zero_delivered_all_16w_customers": 1666
+  },
+  "validations": {
+    "raw_orders_unchanged_sha256": true,
+    "reconciles_q1_with_phase2_and_phase3": true,
+    "reconciles_q3_counts_with_phase3": true,
+    "reconciles_q10_with_phase2": true,
+    "reconciles_q11_with_phase2": true,
+    "reconciles_assigned_users_preserved": true,
+    "ist_boundaries_exact": true,
+    "question_date_ranges_exact": true,
+    "no_duplicate_order_or_refund_ids": true,
+    "refund_attribution_exact_no_double_subtraction": true,
+    "city_totals_reconcile_with_overall": true,
+    "night_plus_day_reconcile_overall": true,
+    "q8_denominator_matches_phase3_buckets": true,
+    "no_missing_or_invalid_metric_values": true,
+    "reserved_questions_have_null_value": true
+  }
+}
