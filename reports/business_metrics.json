@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T08:45:52.626140+00:00",
+  "generated_at_utc": "2026-12-24T16:45:25.219028+00:00",
   "timezone": "Asia/Kolkata",
   "launch_timestamp_ist": "2026-09-28 00:00:00+05:30",
   "raw_orders_sha256": "edc4f4fe34450a0651fdc2e34a60a2aca5d440c7de36e5461391f58b191b643a",
@@ -9,16 +9,15 @@
     "Q3",
     "Q4",
     "Q5",
+    "Q6",
+    "Q7",
     "Q8",
     "Q9",
     "Q10",
-    "Q11"
-  ],
-  "reserved_for_phase_5": [
-    "Q6",
-    "Q7",
+    "Q11",
     "Q12"
   ],
+  "reserved_for_phase_5": [],
   "questions": {
     "Q1": {
       "status": "completed",
@@ -175,16 +174,74 @@
       }
     },
     "Q6": {
-      "status": "reserved_for_phase_5",
+      "status": "completed",
       "question": "What is the contribution margin per order for night and for day orders since launch (net revenue after discounts, minus rider cost, packaging and night store cost, including store-nights with no orders)?",
-      "value": null,
-      "reason": "Requires unit economics & cost allocation modeling reserved for Phase 5."
+      "scope": ">= 2026-09-28 00:00:00+05:30 IST to 2026-11-22 IST (56 days/nights), cleaned delivered orders + 896 night-enabled store-nights",
+      "unit": "INR/order",
+      "formula": "Net revenue = 0.22*(GMV - discount) + delivery_fee; CM = Net revenue - rider_cost - packaging - fixed_night_store_cost",
+      "source_report": "reports/unit_economics.json",
+      "night": {
+        "delivered_orders": 29343,
+        "total_contribution_margin_inr": -631513.4295999999,
+        "contribution_margin_per_order_inr": -21.521774515216574,
+        "variable_cm_before_fixed_per_order_inr": 48.70962650035784,
+        "fixed_night_store_cost_inr": 2060800.0,
+        "refund_sensitivity_22pct_cm_per_order_inr": -24.363325195106153,
+        "refund_sensitivity_100pct_cm_per_order_inr": -34.43791396926013
+      },
+      "day": {
+        "delivered_orders": 144383,
+        "total_contribution_margin_inr": 14030313.7592,
+        "contribution_margin_per_order_inr": 97.17427785265578,
+        "fixed_night_store_cost_inr": 0.0,
+        "refund_sensitivity_22pct_cm_per_order_inr": 94.88292634312904,
+        "refund_sensitivity_100pct_cm_per_order_inr": 86.75904371844331
+      },
+      "overall_post_launch_cm_per_order_inr": 77.12605096301071
     },
     "Q7": {
-      "status": "reserved_for_phase_5",
+      "status": "completed",
       "question": "Which city has the most negative contribution margin per night order?",
-      "value": null,
-      "reason": "Requires city-level unit economics & fixed night store cost allocation reserved for Phase 5."
+      "scope": ">= 2026-09-28 00:00:00+05:30 IST, Night orders (00:00-03:59 IST), 224 eligible store-nights per city",
+      "unit": "INR/order",
+      "formula": "Same as Q6, grouped by canonical city; ranked ascending (lowest/most negative = rank 1)",
+      "source_report": "reports/unit_economics.json",
+      "worst_performing_city": "Hyderabad",
+      "worst_city_night_cm_per_order_inr": -52.14308919185932,
+      "cities_ranked_worst_to_best": [
+        {
+          "rank_worst_to_best": 1,
+          "city": "Hyderabad",
+          "delivered_orders": 5061,
+          "total_contribution_margin_inr": -263896.1744,
+          "contribution_margin_per_order_inr": -52.14308919185932,
+          "avg_orders_per_store_night": 22.59375
+        },
+        {
+          "rank_worst_to_best": 2,
+          "city": "Gurugram",
+          "delivered_orders": 5239,
+          "total_contribution_margin_inr": -265379.9518,
+          "contribution_margin_per_order_inr": -50.65469589616339,
+          "avg_orders_per_store_night": 23.388392857142858
+        },
+        {
+          "rank_worst_to_best": 3,
+          "city": "Mumbai",
+          "delivered_orders": 8973,
+          "total_contribution_margin_inr": -84421.58059999999,
+          "contribution_margin_per_order_inr": -9.40840082469631,
+          "avg_orders_per_store_night": 40.058035714285715
+        },
+        {
+          "rank_worst_to_best": 4,
+          "city": "Bengaluru",
+          "delivered_orders": 10070,
+          "total_contribution_margin_inr": -17815.72279999999,
+          "contribution_margin_per_order_inr": -1.769187964250247,
+          "avg_orders_per_store_night": 44.955357142857146
+        }
+      ]
     },
     "Q8": {
       "status": "completed",
@@ -261,10 +318,25 @@
       "raw_utc_test_rows": 254
     },
     "Q12": {
-      "status": "reserved_for_phase_5",
+      "status": "completed",
       "question": "Experiment: how many night orders per assigned user did the free-delivery group and the control group place since launch, and what is the % lift?",
-      "value": null,
-      "reason": "Requires statistical experiment readout, confidence intervals, and covariate-adjusted sensitivity analysis reserved for Phase 5."
+      "scope": ">= 2026-09-28 00:00:00+05:30 IST, ITT across all 42,000 assigned users (incl. zero-order users)",
+      "unit": "orders/user, percent",
+      "formula": "100 * (treatment_orders_per_user / control_orders_per_user - 1)",
+      "source_report": "reports/experiment_results.json",
+      "assigned_users_free_delivery": 21098,
+      "assigned_users_control": 20902,
+      "total_night_orders_free_delivery": 15754,
+      "total_night_orders_control": 13589,
+      "night_orders_per_user_free_delivery": 0.74670584889563,
+      "night_orders_per_user_control": 0.6501291742416994,
+      "absolute_diff_orders_per_user": 0.0965766746539306,
+      "pct_lift": 14.854997818945147,
+      "pct_lift_delta_ci95_low": 9.986630841312238,
+      "pct_lift_delta_ci95_high": 19.723364796578057,
+      "bootstrap_ci95_pct_lift_low": 10.269184364398324,
+      "bootstrap_ci95_pct_lift_high": 19.67859285896545,
+      "p_value_two_sided": 1.6435898650881163e-10
     }
   },
   "experiment_population_preserved": {
@@ -290,6 +362,8 @@
     "night_plus_day_reconcile_overall": true,
     "q8_denominator_matches_phase3_buckets": true,
     "no_missing_or_invalid_metric_values": true,
-    "reserved_questions_have_null_value": true
+    "q6_q7_q12_populated_and_reconciled": true,
+    "all_12_questions_completed": true,
+    "previous_9_questions_preserved_exact": true
   }
 }
