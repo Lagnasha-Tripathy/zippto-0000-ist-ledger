@@ -2,55 +2,85 @@
 
 **Unit Economics & Experiment Readout for Zippto Night Owl**
 
-**Repository:** https://github.com/Lagnasha-Tripathy/zippto-0000-ist-ledger
+- **GitHub Repository:** https://github.com/Lagnasha-Tripathy/zippto-0000-ist-ledger
+- **Live Dashboard URL:** `<ADD_STREAMLIT_CLOUD_URL_HERE>`
+- **Streamlit Entrypoint:** `app/dashboard.py`
+- **Analysis Period:** `28 Sep – 22 Nov 2026 IST` (56 post-launch days) · Full ledger: `03 Aug – 22 Nov 2026 IST` (16 weeks)
 
-## Overview
+---
 
-This repository will house a reproducible financial analytics platform evaluating two core questions for Zippto's midnight grocery delivery service (Night Owl):
+## Key Verified Findings (Official Competition Answers, Q1–Q12)
 
-1. Is midnight delivery economically sustainable?
-2. Does free delivery create incremental demand?
+| Q | Metric | Verified Result |
+|---:|---|---|
+| **Q1** | Cleaned delivered orders (all 16 weeks) | **`316,981`** |
+| **Q2** | Net GMV by city since launch (ranked) | 1. **Bengaluru** `₹32,123,771.74` · 2. **Mumbai** `₹29,164,027.49` · 3. **Gurugram** `₹17,017,372.66` · 4. **Hyderabad** `₹16,815,852.52` (Total: `₹95,121,024.41`) |
+| **Q3** | Night order share since launch (`00:00–03:59` IST) | **`16.89%`** (`29,343 / 173,726`) |
+| **Q4** | Average Order Value (gross GMV) since launch | Night: **`₹475.08`** · Day: **`₹575.30`** |
+| **Q5** | On-time % (`delivered_minutes <= promised_minutes`) | Night (`15` min SLA): **`80.31%`** · Day (`10` min SLA): **`66.58%`** |
+| **Q6** | Contribution margin / order (`cost_sheet.json`) | Night: **`−₹21.52`** (`−₹631,513.43` total) · Day: **`+₹97.17`** (`+₹14,030,313.76` total) |
+| **Q7** | Most negative city (Night CM / order) | **`Hyderabad` (`−₹52.14`/order)** |
+| **Q8** | Night repeat rate (`≥2` orders among `≥1` buyers) | **`85.72%`** (`7,687 / 8,968`) |
+| **Q9** | Refund rate (parent-order cohort, refunded GMV / GMV) | Night: **`2.72%`** · Day: **`1.81%`** |
+| **Q10** | Duplicate `order_id` rows removed | **`3,702`** total (`3,685` non-test + `17` test) |
+| **Q11** | Raw rows stamped in UTC (`legacy_pos` / `Z` suffix) | **`102,224`** |
+| **Q12** | Experiment night orders / assigned user (ITT, `n = 42,000`) | `free_delivery`: **`0.7467`** · `control`: **`0.6501`** · **`+14.85%` lift** (Delta 95% CI: `[+9.99%, +19.72%]`, `p = 1.64 × 10⁻¹⁰`) |
 
-## Current Status
+### Headline Executive Takeaways
+- **Night Owl does not yet cover its fixed night-store costs:** Variable contribution margin before fixed costs is `+₹48.71/order`, short of the `₹70.23/order` fixed night-store burden (`₹2,300 × 896` store-nights ÷ `29,343` orders). Current-mix break-even is **`47.22` orders/store-night** (vs **`32.75`** actual).
+- **City density drives profitability:** Variable CM/order is nearly identical across all four cities (`₹47.68–₹49.65`). **Bengaluru (`−₹1.77`)** and **Mumbai (`−₹9.41`)** sit closest to break-even; **Hyderabad (`−₹52.14`)** and **Gurugram (`−₹50.65`)** carry roughly half the per-store volume.
+- **Free delivery lift is transient and margin-negative:** Weekly lift decayed from **`+36.57%` (W9)** to **`−0.03%` (W16, `p = 0.9940`, NS)** while reducing 8-week night variable CM by **`−₹12.48` per assigned user (`−30.96%`, `p = 4.11 × 10⁻⁴⁸`)** under the official cost sheet (`−33.13%` / `−₹12.73` under `−22%` refund sensitivity).
+- *Note:* All reported margins are **contribution margins**, not company-level net profit or loss (corporate overhead, daytime store rent, and marketing are excluded). Long-term LTV beyond Week 16 is outside the observation window.
 
-**Stage: Initialization**
+---
 
-- Repository workspace created and initialized with Git on branch `main` (no commits yet).
-- Project rules (`PROJECT_RULES.md`), `.gitignore`, and this `README.md` are initialized.
-- **Official dataset status:** The official dataset is not yet present in this workspace.
-- **Analysis status:** Analysis has not started. No data cleaning, SQL modeling, unit economics, experiment readout, dashboard development, or CFO memo drafting has been performed.
+## Dashboard Status & Setup
 
-## Planned Deliverables
+### Current Implementation Status
+- **Implemented & runnable:** **Page 1 — Executive Overview** (`app/dashboard.py`, Midnight Ocean theme, 4 primary KPIs, Night Margin Bridge, City Night CM chart & Q7 reconciliation table, Weekly Novelty Decay chart, Order Lift vs Variable CM chart, Executive Decision Brief, and City Highlight filter).
+- **Not yet implemented (planned next):** `Unit Economics & Cities`, `Experiment & Novelty`, `Official vs Scenarios`, and `Trends, Q1–Q12 & Audit` (currently marked `Planned` in the sidebar).
 
-- Data-quality audit with before-and-after counts
-- Unit economics by city and hour band
-- Answers to all 12 business questions with corresponding SQL queries
-- Experiment analysis with significance tests and confidence intervals
-- Randomization checks and novelty-effect analysis
-- Interactive dashboard with required filters and drill-down
-- One-page CFO memo
-- Honest AI judgment documentation
-- Public GitHub repository, live dashboard, and public report
+### Run Locally
+```bash
+git clone https://github.com/Lagnasha-Tripathy/zippto-0000-ist-ledger.git
+cd zippto-0000-ist-ledger
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app/dashboard.py
+```
 
-## Confirmed Business Definitions
+The dashboard reads exclusively from committed verified JSON files under `reports/` (`business_metrics.json`, `unit_economics.json`, `experiment_results.json`, `eda_metrics.json`), so it runs identically locally and on Streamlit Community Cloud **without requiring raw or cleaned datasets**.
 
-- **Night:** `00:00` inclusive to `04:00` exclusive (IST)
-- **Day:** All other times (IST)
-- **Since launch:** 28 September 2026, `00:00` IST onward
-- **Order scope:** Cleaned, delivered orders (accounting for zero-order store-nights where required)
-- **Experiment analysis:** Must respect the original randomization unit
-- **Cost methodology:** Governed by the official competition instructions and cost sheet
+### Reproducing the Analytical Pipelines (Optional, requires raw data in `data/raw/`)
+```bash
+python3 src/clean_data.py           # Phase 2: Data cleaning & audit (17/17 checks)
+python3 src/eda.py                  # Phase 3: EDA & SVG charts (16/16 checks)
+python3 src/business_metrics.py     # Phase 4: Q1–Q5, Q8–Q11 (15/15 checks)
+python3 src/unit_economics.py       # Phase 5A: Q6–Q7 (18/18 checks)
+python3 src/experiment_analysis.py  # Phase 5B: Q12 (12/12 checks)
+```
 
-## Proposed Technology Stack
+---
 
-- Python, Pandas
-- DuckDB and SQL
-- Streamlit, Plotly
-- SciPy, Statsmodels
-- Git and GitHub
+## Repository Structure
 
-*(Dependencies are not yet installed and will only be added when required and approved.)*
+```text
+.streamlit/config.toml              # Dark Midnight Ocean Streamlit theme config
+app/
+├── dashboard.py                    # Streamlit entrypoint (Executive Overview)
+├── charts.py                       # Responsive Altair chart builders
+├── components.py                   # KPI cards, geometric emblem, skyline & formatters
+├── data_loader.py                  # Cached read-only loader for reports/*.json
+└── theme.py                        # Palette tokens, CSS system & Altair theme
+docs/                               # Inventory, cleaning audit, EDA & methodologies
+reports/
+├── *.json                          # Verified machine-readable outputs (cloud-ready)
+└── figures/*.svg                   # Reproducible EDA vector figures
+src/                                # Reproducible Python pipelines (Phases 2–5)
+requirements.txt                    # Minimal cloud deployment dependencies
+PROJECT_RULES.md                    # Governance & anti-hallucination rules
+```
 
 ## Data Handling
 
-`data/raw/` is the designated location for all original competition files. Original files will never be modified or deleted. `data/raw/`, ZIP/archive files, local databases, virtual environments, secrets, and caches are excluded from version control via `.gitignore`. Approved derived CSV, Excel, and Parquet outputs are not globally ignored so they can be published if approved later.
+Original competition files (`data/raw/`) and generated cleaned Parquet files (`data/cleaned/`), archives, local databases, virtual environments, secrets, and caches are excluded via `.gitignore`.
