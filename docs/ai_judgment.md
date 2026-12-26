@@ -45,7 +45,7 @@
 ### Additional Minor Catches Resolved
 - Altair 5.5 schema errors (`nested alt.condition` in `chart_city_night_cm` and unsupported `align` encoding in `chart_lift_vs_margin`) caught by automated `.to_dict()` smoke tests before shipping.
 - Split `<div class="panel-card">` Streamlit tags replaced with native `st.container(border=True)` so charts sit genuinely inside themed card containers.
-- Sandboxed Streamlit server SIGSEGV (`exit code 139`) diagnosed and resolved by restarting outside the sandbox.
+- Streamlit `SIGSEGV` (`exit code 139`) on macOS `arm64` initially misattributed to sandboxing — macOS `.ips` crash reports traced both sandboxed and unsandboxed crashes to a `pyarrow 25.0.0` bundled `mimalloc` bug (`GH-50471`/`GH-50428`) during short-lived worker-thread serialization (`mi_thread_init` → `mi_heap_main`). Resolved by upgrading to `pyarrow 25.0.1`, pinning `pyarrow>=25.0.1,<26` in `requirements.txt`, and verifying in a fresh Python 3.12 virtual environment (`pip check`: no broken requirements).
 
 ---
 

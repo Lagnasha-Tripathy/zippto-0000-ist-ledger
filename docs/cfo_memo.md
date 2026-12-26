@@ -45,6 +45,6 @@ Do **not** expand Night Owl to additional dark stores until existing night-enabl
 
 ## Immediate 30-Day Action Plan
 
-1. **Restore `₹25` night delivery fee** (replaces universal free delivery; cuts required break-even density from `61.7` to `37.0` orders/store-night at unchanged basket/discount mix).
+1. **Restore `₹25` night delivery fee** (replaces universal free delivery; cuts required break-even density from `61.9` to `37.0` orders/store-night at unchanged overall Night basket/discount mix).
 2. **Consolidate low-density night stores** in Hyderabad and Gurugram (e.g., pilot 2 night-enabled hubs instead of 4 per city, cutting fixed cost by `₹2.58L`/city per 8 weeks).
 3. **Invest in operational reliability** (target Night cancellation rate from `4.10%` toward `2.5%` Day baseline and investigate higher Night refund rate `2.72%` vs `1.81%`).

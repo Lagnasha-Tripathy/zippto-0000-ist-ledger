@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import html
-from typing import Iterable
+import re
+from typing import Any, Iterable
 
 import streamlit as st
+
+from ask_ledger import SUGGESTED_QUESTIONS, answer_question
 
 
 def fmt_inr(value: float, decimals: int = 2, signed: bool = False) -> str:
@@ -174,3 +177,122 @@ def render_scope_banner(heading: str, body: str) -> None:
         """,
         unsafe_allow_html=True,
     )
+
+
+def render_insight(text: str) -> None:
+    """Compact one-sentence verified business conclusion directly under each chart."""
+    st.markdown(f'<div class="insight-line"><strong>Insight:</strong> {text}</div>', unsafe_allow_html=True)
+
+
+def render_glossary(pairs: list[tuple[str, str]]) -> None:
+    """Subtle inline strip explaining technical terms in 3–4 words each."""
+    inner = " &nbsp;·&nbsp; ".join(f"<b>{html.escape(k)}</b> — {html.escape(v)}" for k, v in pairs)
+    st.markdown(f'<div class="glossary-bar">{inner}</div>', unsafe_allow_html=True)
+
+
+def render_footer(
+    left_text: str = "The 00:00 IST Ledger · M1–M7 + Bonus 1–3",
+    right_text: str = "Deployment-safe aggregates only · Zero raw or order-level data published",
+) -> None:
+    """Shared responsive bordered footer with consistent padding across every page."""
+    st.markdown(
+        f'<div class="ledger-footer">'
+        f'<span>{html.escape(left_text)}</span>'
+        f'<span>{html.escape(right_text)}</span>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+
+
+def _inline_md_to_html(text: str) -> str:
+    """Safely escape text and render **bold** and `code` inline markdown."""
+    escaped = html.escape(text)
+    escaped = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escaped)
+    escaped = re.sub(r"`([^`]+)`", r"<code>\1</code>", escaped)
+    return escaped
+
+
+def render_ask_ledger_widget(data: dict[str, Any]) -> None:
+    """Shared floating bottom-right collapsible Ask Ledger chat widget.
+
+    Uses Streamlit 1.39 keyed containers (`.st-key-ask_ledger_fab` / `.st-key-ask_ledger_panel`)
+    with CSS fixed positioning and NO `border=True` (avoids leaving a ghost bordered wrapper
+    in document flow). Collapsed by default; preserves conversation history in st.session_state
+    across close/reopen and page switches.
+    """
+    if "ask_open" not in st.session_state:
+        st.session_state["ask_open"] = False
+    if "ask_history" not in st.session_state:
+        st.session_state["ask_history"] = []
+    if "ask_sug_open" not in st.session_state:
+        st.session_state["ask_sug_open"] = True
+
+    if not st.session_state["ask_open"]:
+        with st.container(key="ask_ledger_fab"):
+            if st.button("Ask Ledger", key="ask_fab_open", help="Open data-grounded assistant"):
+                st.session_state["ask_open"] = True
+                st.rerun()
+        return
+
+    with st.container(key="ask_ledger_panel"):
+        hdr_col, close_col = st.columns([5.2, 1.0])
+        with hdr_col:
+            st.markdown(
+                '<div class="ask-panel-title">Ask Ledger</div>'
+                '<div class="ask-panel-sub">Quick answers from Zippto Night Owl results</div>',
+                unsafe_allow_html=True,
+            )
+        with close_col:
+            if st.button("×", key="ask_panel_close", help="Close Ask Ledger", use_container_width=True):
+                st.session_state["ask_open"] = False
+                st.rerun()
+
+        st.markdown('<div class="ask-panel-divider"></div>', unsafe_allow_html=True)
+
+        with st.form(key="ask_ledger_form", clear_on_submit=True):
+            q_col, b_col = st.columns([2.9, 1.25])
+            with q_col:
+                typed_q = st.text_input(
+                    "Question",
+                    placeholder="Ask margins, cities, forecast…",
+                    label_visibility="collapsed",
+                )
+            with b_col:
+                submitted = st.form_submit_button("Ask", use_container_width=True)
+            if submitted and typed_q.strip():
+                res = answer_question(typed_q.strip(), data)
+                st.session_state["ask_history"].append({"q": typed_q.strip(), "res": res})
+                st.session_state["ask_sug_open"] = False
+                st.rerun()
+
+        st.markdown(
+            '<div class="ask-input-hint">Press Enter or click Ask</div>',
+            unsafe_allow_html=True,
+        )
+
+        # Deterministic collapsible Suggested Questions (auto-closes on click or manual submit)
+        arrow = "▾" if st.session_state["ask_sug_open"] else "▸"
+        if st.button(f"{arrow} Suggested questions", key="ask_sug_toggle", use_container_width=True):
+            st.session_state["ask_sug_open"] = not st.session_state["ask_sug_open"]
+            st.rerun()
+
+        if st.session_state["ask_sug_open"]:
+            for idx, sq in enumerate(SUGGESTED_QUESTIONS):
+                if st.button(sq, key=f"float_sq_{idx}", use_container_width=True):
+                    res = answer_question(sq, data)
+                    st.session_state["ask_history"].append({"q": sq, "res": res})
+                    st.session_state["ask_sug_open"] = False
+                    st.rerun()
+
+        if st.session_state["ask_history"]:
+            st.markdown('<div class="ask-panel-divider"></div>', unsafe_allow_html=True)
+            for idx, item in enumerate(reversed(st.session_state["ask_history"])):
+                r = item["res"]
+                latest_cls = " ask-msg-latest" if idx == 0 else ""
+                st.markdown(f'<div class="ask-msg-user{latest_cls}">{html.escape(item["q"])}</div>', unsafe_allow_html=True)
+                body_html = _inline_md_to_html(r["answer"])
+                st.markdown(f'<div class="ask-msg-bot{latest_cls}">{body_html}</div>', unsafe_allow_html=True)
+            if st.button("Clear conversation", key="float_clear_ask", use_container_width=True):
+                st.session_state["ask_history"] = []
+                st.session_state["ask_sug_open"] = True
+                st.rerun()

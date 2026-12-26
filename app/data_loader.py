@@ -26,6 +26,7 @@ REQUIRED_JSONS = {
     "dashboard_cube_meta": REPORTS_DIR / "dashboard_cube_meta.json",
     "cleaning_audit": REPORTS_DIR / "cleaning_audit_summary.json",
     "static_fee_scenarios": REPORTS_DIR / "static_fee_scenarios.json",
+    "bonus_analyses": REPORTS_DIR / "bonus_analyses.json",
 }
 
 REQUIRED_CSVS = {
@@ -63,7 +64,7 @@ def load_verified_reports() -> dict[str, Any]:
     # Validate top-level contracts & check that validations passed
     if len(data["business_metrics"].get("completed_questions", [])) != 12:
         raise ValueError("business_metrics.json must contain all 12 completed questions.")
-    for name in ("business_metrics", "unit_economics", "experiment_results", "eda_metrics"):
+    for name in ("business_metrics", "unit_economics", "experiment_results", "eda_metrics", "bonus_analyses"):
         vals = data[name].get("validations", {})
         if not vals or not all(vals.values()):
             failed = [k for k, v in vals.items() if not v]

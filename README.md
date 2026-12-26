@@ -3,6 +3,9 @@
 **Unit Economics & Experiment Readout for Zippto Night Owl**
 
 - **GitHub Repository:** https://github.com/Lagnasha-Tripathy/zippto-0000-ist-ledger
+- **Public PDF Report:** [reports/The_0000_IST_Ledger_Report.pdf](reports/The_0000_IST_Ledger_Report.pdf)
+- **Walkthrough Prep:** [docs/walkthrough_prep.md](docs/walkthrough_prep.md)
+- **SQL Answer Table:** [docs/official_queries_and_answers.md](docs/official_queries_and_answers.md)
 - **Live Dashboard URL:** `<ADD_STREAMLIT_CLOUD_URL_HERE>`
 - **Streamlit Entrypoint:** `app/dashboard.py`
 - **Analysis Period:** `28 Sep – 22 Nov 2026 IST` (56 post-launch days) · Full ledger: `03 Aug – 22 Nov 2026 IST` (16 weeks)
@@ -36,12 +39,14 @@
 
 ## Dashboard Status & Setup
 
-### Current Implementation Status — All 5 Pages Live (M1–M7 Complete)
-1. **Executive Overview:** 4 primary KPIs, dominant Night Margin Bridge, City Night CM chart, Weekly Novelty Decay, Order Lift vs Variable CM chart, and 2×2 Executive Decision Brief.
-2. **Unit Economics & Cities (M2, Q6, Q7):** Night vs Day P&L, City × Hour Band margin build-up (`margin_by_city_hour_band.csv`), Orders/Store-Night vs Break-Even, and Q7 city reconciliation table.
-3. **Experiment & Novelty (M4, Q12):** Randomization & balance checks, conversion (`+1.67%`, NS), frequency (`+12.97%`), user-clustered Night AOV (`+₹0.99`, `+0.21%`, NS), variable CM/user (`−30.96%`; `−33.13%` refund-adj), W9–W16 novelty decay, OLS-HC1 sensitivity, city forest plot, and daytime spillover check.
-4. **Official vs Scenarios:** Strict separation of official `cost_sheet.json` baseline vs `−22%` / `−100%` refund sensitivities, Q9 `+6.0h` event-time sensitivity, and static-volume `₹25`-fee illustration (explicitly labeled **not** a demand forecast).
-5. **Trends, Q1–Q12 & Audit (M1, M3, M5, M6, M7):** Live 4-dimension filtered explorer & drill-down (`City`, `Hour Band`, `Experiment Group`, `Weeks W9–W16` via deployment-safe `reports/dashboard_cube.csv`), all 12 SQL queries & verified answers ([docs/official_queries_and_answers.md](docs/official_queries_and_answers.md)), Phase 2 cleaning audit ([reports/cleaning_audit_summary.json](reports/cleaning_audit_summary.json)), 16-week & hourly IST trends, one-page CFO memo ([docs/cfo_memo.md](docs/cfo_memo.md)), and honest AI judgment log ([docs/ai_judgment.md](docs/ai_judgment.md)).
+### Current Implementation Status — 6 Dashboard Pages + Floating Ask Ledger (M1–M7 + Bonus 1–3 Complete)
+1. **Executive Overview:** 4 headline KPIs, CFO decision callout (answering cash burn vs habit), compact Night vs Day per-order summary chart, business health strip, and 2×2 key findings & risks brief.
+2. **Unit Economics & Cities (M2, Q6, Q7):** 4 unit-economics KPIs, Night margin waterfall bridge, City × Hour-Band margin heatmap, Fixed vs Variable cost-stack chart, Orders/Store-Night vs Break-Even, interactive city drill-down, M2 & Q7 reconciliation tables.
+3. **Experiment & Novelty (M4, Q12):** Conversion/frequency/AOV/W16 KPIs, W9–W16 novelty decay curve, Order Lift vs GMV vs Variable CM chart, city-level lift forest plot, 10-row randomization & fee-compliance check table, and causal caveats.
+4. **Official vs Scenarios:** Official baseline vs `−22%` / `−100%` refund sensitivities and static-volume `₹25`-fee scenario (explicitly labeled **not** a demand forecast), city & overall delta visuals, and Q9 `+6.0h` event-time attribution table.
+5. **Trends, Q1–Q12 & Audit (M1, M3, M5, M6, M7):** Live 4-dimension filtered explorer & drill-down (`City`, `Hour Band`, `Experiment Group`, `Weeks W9–W16` via `reports/dashboard_cube.csv`), all 12 SQL queries & verified answers ([docs/official_queries_and_answers.md](docs/official_queries_and_answers.md)), Phase 2 cleaning audit with missing-value counts, 16-week & hourly IST trends, compact CFO memo ([docs/cfo_memo.md](docs/cfo_memo.md)), and honest AI judgment log ([docs/ai_judgment.md](docs/ai_judgment.md)).
+6. **Growth Intelligence & Forecast (Bonus 1 & 2):** Night-to-Day customer cohort comparison across all 42,000 customers (avoiding active-day conditioning bias) + Weeks 17–20 Night demand forecast validated with 4-fold rolling-origin time-based backtesting (`reports/bonus_analyses.json`).
+- **Floating Ask Ledger Assistant (Bonus 3, every page):** Collapsed-by-default bottom-right pop-up (`app/ask_ledger.py`) providing concise, data-grounded answers with zero technical metadata clutter, auto-closing suggestions, honest handling of unavailable metrics, and session persistence across page switches.
 
 ### Run Locally
 ```bash
@@ -52,15 +57,18 @@ pip install -r requirements.txt
 streamlit run app/dashboard.py
 ```
 
-The dashboard reads exclusively from committed verified JSON files under `reports/` (`business_metrics.json`, `unit_economics.json`, `experiment_results.json`, `eda_metrics.json`), so it runs identically locally and on Streamlit Community Cloud **without requiring raw or cleaned datasets**.
+The dashboard reads exclusively from committed deployment-safe summary artifacts under `reports/` (`business_metrics.json`, `unit_economics.json`, `experiment_results.json`, `eda_metrics.json`, `cleaning_audit_summary.json`, `dashboard_cube_meta.json`, `static_fee_scenarios.json`, `bonus_analyses.json`, `dashboard_cube.csv`, `margin_by_city_hour_band.csv`) and `docs/` (`cfo_memo.md`, `ai_judgment.md`, `official_queries_and_answers.md`), so it runs identically locally and on Streamlit Community Cloud **without requiring raw or cleaned datasets**.
 
 ### Reproducing the Analytical Pipelines (Optional, requires raw data in `data/raw/`)
 ```bash
-python3 src/clean_data.py           # Phase 2: Data cleaning & audit (17/17 checks)
-python3 src/eda.py                  # Phase 3: EDA & SVG charts (16/16 checks)
-python3 src/business_metrics.py     # Phase 4: Q1–Q5, Q8–Q11 (15/15 checks)
-python3 src/unit_economics.py       # Phase 5A: Q6–Q7 (18/18 checks)
-python3 src/experiment_analysis.py  # Phase 5B: Q12 (12/12 checks)
+python3 src/clean_data.py                # Phase 2: Data cleaning & audit (17/17 checks)
+python3 src/eda.py                       # Phase 3: EDA & SVG charts (16/16 checks)
+python3 src/business_metrics.py          # Phase 4: Q1–Q5, Q8–Q11 (17/17 checks)
+python3 src/unit_economics.py            # Phase 5A: Q6–Q7 (18/18 checks)
+python3 src/experiment_analysis.py       # Phase 5B: Q12 (12/12 checks)
+python3 src/build_dashboard_aggregates.py # Phase 6: Deployment-safe aggregates & M1–M5 cubes
+python3 src/bonus_analyses.py            # Bonus 1 & 2: Night-to-Day & 4-week forecast (6/6 checks)
+python3 src/build_pdf_report.py          # Standalone 7-page public PDF report
 ```
 
 ---
@@ -70,17 +78,25 @@ python3 src/experiment_analysis.py  # Phase 5B: Q12 (12/12 checks)
 ```text
 .streamlit/config.toml              # Dark Midnight Ocean Streamlit theme config
 app/
-├── dashboard.py                    # Streamlit entrypoint (Executive Overview)
-├── charts.py                       # Responsive Altair chart builders
-├── components.py                   # KPI cards, geometric emblem, skyline & formatters
-├── data_loader.py                  # Cached read-only loader for reports/*.json
+├── ask_ledger.py                   # Bonus 3: Concise data-grounded Q&A lookup
+├── charts.py                       # 15 unique responsive Altair chart builders
+├── components.py                   # KPI cards, footer, floating widget & helpers
+├── dashboard.py                    # Streamlit entrypoint (6 pages + floating Ask Ledger)
+├── data_loader.py                  # Cached read-only loader for reports/ & docs/
 └── theme.py                        # Palette tokens, CSS system & Altair theme
-docs/                               # Inventory, cleaning audit, EDA & methodologies
+docs/
+├── ai_judgment.md                  # M7: AI help, verification & real error log
+├── cfo_memo.md                     # M6: One-page CFO decision memo
+├── official_queries_and_answers.md # M3: All 12 official answers & SQL queries
+├── walkthrough_prep.md             # Competition walkthrough talking points
+└── ...                             # Inventory, cleaning audit, EDA & methodologies
 reports/
+├── The_0000_IST_Ledger_Report.pdf  # Standalone 7-page public competition report
 ├── *.json                          # Verified machine-readable outputs (cloud-ready)
+├── *.csv                           # Deployment-safe aggregates (cube & M2 table)
 └── figures/*.svg                   # Reproducible EDA vector figures
-src/                                # Reproducible Python pipelines (Phases 2–5)
-requirements.txt                    # Minimal cloud deployment dependencies
+src/                                # Reproducible Python pipelines (Phases 2–6 + Bonus)
+requirements.txt                    # Cloud deployment deps (pyarrow>=25.0.1,<26)
 PROJECT_RULES.md                    # Governance & anti-hallucination rules
 ```
 
