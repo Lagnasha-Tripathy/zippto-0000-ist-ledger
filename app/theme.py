@@ -110,8 +110,8 @@ html, body, [data-testid="stAppViewContainer"] {{
 
 .block-container {{
     max-width: 1380px !important;
-    padding-top: 0.95rem !important;
-    padding-bottom: 5.5rem !important;
+    padding-top: 4.15rem !important;
+    padding-bottom: 6.8rem !important;
     padding-left: 1.45rem !important;
     padding-right: 1.45rem !important;
 }}
@@ -765,7 +765,7 @@ table.ledger-table tbody tr.row-highlight td {{
     position: fixed !important;
     left: auto !important;
     right: 24px !important;
-    bottom: 20px !important;
+    bottom: 68px !important;
     z-index: 1000 !important;
     width: fit-content !important;
     max-width: fit-content !important;
@@ -808,11 +808,11 @@ table.ledger-table tbody tr.row-highlight td {{
     position: fixed !important;
     left: auto !important;
     right: 24px !important;
-    bottom: 20px !important;
+    bottom: 68px !important;
     z-index: 1000 !important;
     width: min(420px, calc(100vw - 32px)) !important;
     max-width: calc(100vw - 32px) !important;
-    max-height: min(600px, calc(100vh - 92px)) !important;
+    max-height: min(560px, calc(100vh - 148px)) !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
     background-color: {p["bg_section"]} !important;
@@ -1023,6 +1023,10 @@ table.ledger-table tbody tr.row-highlight td {{
 }}
 
 @media (max-width: 640px) {{
+    .block-container {{
+        padding-top: 4.0rem !important;
+        padding-bottom: 7.2rem !important;
+    }}
     .ledger-footer {{
         padding: 14px 16px 16px 16px;
         flex-direction: column;
@@ -1032,13 +1036,17 @@ table.ledger-table tbody tr.row-highlight td {{
     .st-key-ask_ledger_fab,
     .st-key-ask_ledger_panel {{
         right: 12px !important;
-        bottom: 12px !important;
+        bottom: 64px !important;
+    }}
+    .st-key-ask_ledger_panel {{
+        max-height: calc(100vh - 136px) !important;
     }}
 }}
 
 /* ---- Laptop-width tightening ---- */
 @media (max-width: 1180px) {{
     .block-container {{
+        padding-top: 4.0rem !important;
         padding-left: 1.15rem !important;
         padding-right: 1.15rem !important;
     }}
