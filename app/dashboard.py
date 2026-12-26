@@ -75,6 +75,9 @@ cube_meta = data["dashboard_cube_meta"]
 cube_df: pd.DataFrame = data["cube"]
 m2_df: pd.DataFrame = data["margin_m2"]
 
+q1_orders = int(bm["questions"]["Q1"]["delivered_orders"])
+q1_start = bm["questions"]["Q1"]["date_min_ist"]
+q1_end = bm["questions"]["Q1"]["date_max_ist"]
 q2_overall = bm["questions"]["Q2"]["overall"]
 q3 = bm["questions"]["Q3"]
 q5 = bm["questions"]["Q5"]
@@ -92,6 +95,7 @@ early_nov = ex["novelty_effect"]["early_w9_to_w12"]
 late_nov = ex["novelty_effect"]["late_w13_to_w16"]
 m4_supp = cube_meta["m4_supplemental_metrics"]
 
+total_stores_raw = int(audit["raw_counts"]["stores_rows"])
 avg_orders_sn = q6_night["delivered_orders"] / sn_cal["total_eligible_store_nights"]
 be_gap = avg_orders_sn - q6_be
 worst_row = q7_cities[0]
@@ -101,50 +105,12 @@ w16_lift = float(weekly_nov[-1]["pct_lift"])
 w16_p = float(weekly_nov[-1]["p_value_two_sided"])
 
 
-def render_filter_note(text: str) -> None:
-    st.markdown(f'<div class="filter-scope-note"><strong>Filter scope:</strong> {text}</div>', unsafe_allow_html=True)
-
-
-def resolve_exact_repeat(city_sel: str, band_sel: str, grp_sel: str, wk_range: tuple[int, int]) -> tuple[str, str]:
-    """Return precomputed exact repeat rate when single-dimension slice matches; never fabricate."""
-    rep = cube_meta["exact_repeat_rates"]
-    if wk_range != (9, 16):
-        return ("N/A (sub-window)", "Distinct-user repeat rate not stored per week")
-    dims = (city_sel != "All Cities", band_sel != "All Bands", grp_sel != "All Groups")
-    if dims == (False, False, False):
-        r = rep["overall_post_launch"]
-        return (fmt_pct(r["repeat_rate_pct"]), f"{r['buyers_ge2']:,} / {r['buyers_ge1']:,} buyers (≥2 orders)")
-    if dims == (False, True, False):
-        r = rep["by_band"][band_sel]
-        return (fmt_pct(r["repeat_rate_pct"]), f"{r['buyers_ge2']:,} / {r['buyers_ge1']:,} buyers")
-    if dims == (True, False, False):
-        r = rep["by_city_all_bands"][city_sel]
-        return (fmt_pct(r["repeat_rate_pct"]), f"{r['buyers_ge2']:,} / {r['buyers_ge1']:,} buyers")
-    if dims == (False, False, True):
-        r = rep["by_group_all_bands"][grp_sel]
-        return (fmt_pct(r["repeat_rate_pct"]), f"{r['buyers_ge2']:,} / {r['buyers_ge1']:,} buyers")
-    if dims == (True, True, False) and band_sel == "Night (00–03 IST)":
-        r = rep["by_city_night"][city_sel]
-        return (fmt_pct(r["repeat_rate_pct"]), f"{r['buyers_ge2']:,} / {r['buyers_ge1']:,} night buyers")
-    if dims == (False, True, True) and band_sel == "Night (00–03 IST)":
-        r = rep["by_group_night"][grp_sel]
-        return (fmt_pct(r["repeat_rate_pct"]), f"{r['buyers_ge2']:,} / {r['buyers_ge1']:,} night buyers")
-    return ("Multi-filter", "Non-additive across distinct users")
-
-
-def filter_cube(city_sel: str, band_sel: str, grp_sel: str, wk_range: tuple[int, int]) -> pd.DataFrame:
-    sub = cube_df.loc[(cube_df["week_num"] >= wk_range[0]) & (cube_df["week_num"] <= wk_range[1])].copy()
-    if city_sel != "All Cities":
-        sub = sub.loc[sub["city"] == city_sel]
-    if band_sel != "All Bands":
-        sub = sub.loc[sub["hour_band"] == band_sel]
-    if grp_sel != "All Groups":
-        sub = sub.loc[sub["experiment_group"] == grp_sel]
-    return sub
+def render_dataset_scope_note(text: str) -> None:
+    st.markdown(f'<div class="filter-scope-note"><strong>Dataset scope:</strong> {text}</div>', unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------------------
-# Sidebar — Navigation + M5 Working Global Filters
+# Sidebar — Branding, Navigation & Verified Context (Full Available Dataset)
 # ---------------------------------------------------------------------------
 PAGES = [
     "Executive Overview",
@@ -159,87 +125,101 @@ with st.sidebar:
     st.markdown(
         f"""
         <div class="nav-brand">
-            {night_owl_emblem_svg(32)}
+            {night_owl_emblem_svg(34)}
             <div>
                 <div class="nav-brand-title">The 00:00 IST Ledger</div>
-                <div class="nav-brand-sub">Zippto Night Owl</div>
+                <div class="nav-brand-sub">Zippto Night Owl | Business Intelligence</div>
             </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
+    st.markdown('<div class="nav-caption">Pages</div>', unsafe_allow_html=True)
     page = st.radio("Navigation", PAGES, index=0, label_visibility="collapsed")
 
-    st.markdown("<hr style='border:0;border-top:1px solid rgba(131,220,224,0.14);margin:0.7rem 0;'>", unsafe_allow_html=True)
-    st.markdown('<div class="nav-caption">Global Slice Filters (M5)</div>', unsafe_allow_html=True)
+    st.markdown('<hr class="sidebar-divider"/>', unsafe_allow_html=True)
 
-    sel_city = st.selectbox("City", ["All Cities"] + cube_meta["cities"], index=0)
-    sel_band = st.selectbox("Hour Band", ["All Bands"] + cube_meta["hour_bands"], index=0)
-    sel_group = st.selectbox("Experiment Group", ["All Groups"] + cube_meta["experiment_groups"], index=0)
-    sel_weeks = st.slider("Post-Launch Weeks", min_value=9, max_value=16, value=(9, 16), step=1)
-
-    st.markdown("<hr style='border:0;border-top:1px solid rgba(131,220,224,0.14);margin:0.7rem 0;'>", unsafe_allow_html=True)
     st.markdown(
-        f"""
-        <div class="sidebar-meta">
-            <div style="color:#E8BC83;font-weight:600;font-size:0.69rem;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.2rem;">
-                Official Model · Locked
-            </div>
-            Formula: <code>cost_sheet.json</code><br/>
-            Post-launch: 28 Sep – 22 Nov 2026<br/>
-            Full ledger: 03 Aug – 22 Nov 2026<br/>
-            Store-nights: <strong style="color:#F1F5F4;">{sn_cal["total_eligible_store_nights"]}</strong> ({sn_cal["night_enabled_stores"]} × {sn_cal["post_launch_nights"]})<br/>
-            Assigned users: <strong style="color:#F1F5F4;">{q12["assigned_users_total"]:,}</strong>
+        """
+        <div class="sidebar-card sidebar-card-teal">
+            <div class="sidebar-card-title">Project Overview</div>
+            <p class="sidebar-card-body">
+                Forensic unit economics, free-delivery ITT experiment readout, and four-week demand forecast for Zippto Night Owl midnight grocery delivery (00:00–03:59 IST).
+            </p>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-f_cube = filter_cube(sel_city, sel_band, sel_group, sel_weeks)
-has_filter = (sel_city != "All Cities") or (sel_band != "All Bands") or (sel_group != "All Groups") or (sel_weeks != (9, 16))
-filter_badge = f"{sel_city} · {sel_band} · {sel_group} · W{sel_weeks[0]}–W{sel_weeks[1]}"
+    st.markdown(
+        f"""
+        <div class="sidebar-card">
+            <div class="sidebar-card-title">Dataset Coverage</div>
+            <div class="sidebar-kv-row"><span class="sk">Full ledger</span><span class="sv">03 Aug – 22 Nov 2026</span></div>
+            <div class="sidebar-kv-row"><span class="sk">Post-launch</span><span class="sv">28 Sep – 22 Nov 2026</span></div>
+            <div class="sidebar-kv-row"><span class="sk">Clean orders</span><span class="sv sv-teal">{q1_orders:,}</span></div>
+            <div class="sidebar-kv-row"><span class="sk">Post-launch ord.</span><span class="sv">{q2_overall["delivered_orders"]:,}</span></div>
+            <div class="sidebar-kv-row"><span class="sk">Night / Day</span><span class="sv">{q6_night["delivered_orders"]:,} / {q6_day["delivered_orders"]:,}</span></div>
+            <div class="sidebar-kv-row"><span class="sk">Cities / Stores</span><span class="sv">{len(cube_meta["cities"])} · {sn_cal["night_enabled_stores"]}/{total_stores_raw} night</span></div>
+            <div class="sidebar-kv-row"><span class="sk">Store-nights</span><span class="sv">{sn_cal["total_eligible_store_nights"]} ({sn_cal["zero_order_store_nights"]} zero)</span></div>
+            <div class="sidebar-kv-row"><span class="sk">ITT cohort</span><span class="sv">{q12["assigned_users_total"]:,} users</span></div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.markdown(
+        """
+        <div class="sidebar-card sidebar-card-gold">
+            <div class="sidebar-card-title sidebar-card-title-gold">Official Model · Locked</div>
+            <div class="sidebar-kv-row"><span class="sk">Cost sheet</span><span class="sv"><code>cost_sheet.json</code></span></div>
+            <div class="sidebar-kv-row"><span class="sk">Night window</span><span class="sv">00:00–03:59 IST</span></div>
+            <div class="sidebar-kv-row"><span class="sk">Active view</span><span class="sv sv-gold">Full dataset</span></div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.markdown(
+        """
+        <div class="sidebar-foot">
+            <strong>The 00:00 IST Ledger</strong> · Zippto Night Owl<br/>
+            Verified aggregates · Zero raw data
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
-def render_m5_slice_strip() -> None:
-    """Display exact M5 metrics for the active global filter slice."""
-    ord_sum = int(f_cube["delivered_orders"].sum())
-    if ord_sum == 0:
-        st.warning("No orders match the current filter combination.")
-        return
-    gross_gmv = float(f_cube["gross_gmv_inr"].sum())
-    net_gmv = float(f_cube["net_gmv_inr"].sum())
+def render_m5_full_dataset_strip() -> None:
+    """Display exact M5 summary metrics across the full post-launch dataset."""
+    ord_sum = int(cube_df["delivered_orders"].sum())
+    gross_gmv = float(cube_df["gross_gmv_inr"].sum())
+    net_gmv = float(cube_df["net_gmv_inr"].sum())
     aov = gross_gmv / ord_sum
-    on_time_pct = 100.0 * float(f_cube["on_time_orders"].sum()) / ord_sum
-    var_cm = float(f_cube["variable_cm_inr"].sum())
-    n_wks = sel_weeks[1] - sel_weeks[0] + 1
-    if sel_band == "Night (00–03 IST)" and sel_group == "All Groups":
-        sn_map = cube_meta["eligible_store_nights_by_city"]
-        sn_full = sn_map[sel_city] if sel_city != "All Cities" else sum(sn_map.values())
-        fixed_cost = (sn_full * (n_wks / 8.0)) * float(cube_meta["fixed_cost_per_store_night_inr"])
-        cm_val = (var_cm - fixed_cost) / ord_sum
-        cm_label = "CM / Order (incl. Fixed)"
-        cm_sub = f"Total {fmt_inr_compact(var_cm - fixed_cost)} (fixed {fmt_inr_compact(fixed_cost)})"
-    else:
-        cm_val = var_cm / ord_sum
-        cm_label = "Variable CM / Order"
-        cm_sub = "Excl. fixed night store cost (select Night + All Groups)"
-    rep_val, rep_sub = resolve_exact_repeat(sel_city, sel_band, sel_group, sel_weeks)
+    on_time_orders = int(cube_df["on_time_orders"].sum())
+    on_time_pct = 100.0 * on_time_orders / ord_sum
+    var_cm = float(cube_df["variable_cm_inr"].sum())
+    var_cm_per_order = var_cm / ord_sum
+    rep = cube_meta["exact_repeat_rates"]["overall_post_launch"]
+    refund_gmv = float(cube_df["refunded_gmv_inr"].sum())
+    refund_orders = int(cube_df["refund_orders"].sum())
 
     render_kpi_strip(
         [
-            {"label": "Orders", "value": f"{ord_sum:,}", "sub": f"W{sel_weeks[0]}–W{sel_weeks[1]} · {sel_city}", "tone": "default"},
+            {"label": "Orders (W9–W16)", "value": f"{ord_sum:,}", "sub": "All 4 cities · All hour bands", "tone": "default"},
             {"label": "Net GMV", "value": fmt_inr_compact(net_gmv), "sub": f"Gross {fmt_inr_compact(gross_gmv)}", "tone": "teal"},
-            {"label": "AOV (Gross GMV)", "value": fmt_inr(aov), "sub": f"{sel_band}", "tone": "default"},
-            {"label": cm_label, "value": fmt_inr(cm_val, signed=True), "sub": cm_sub, "tone": "negative" if cm_val < 0 else "teal"},
+            {"label": "AOV (Gross GMV)", "value": fmt_inr(aov), "sub": "Full post-launch cohort", "tone": "default"},
+            {"label": "Variable CM / Order", "value": fmt_inr(var_cm_per_order, signed=True), "sub": f"Excl. fixed night store cost (Q6 Night CM: {fmt_inr(q6_night['per_order']['contribution_margin_inr'])})", "tone": "teal" if var_cm_per_order >= 0 else "negative"},
         ]
     )
     st.markdown('<div style="height:0.5rem;"></div>', unsafe_allow_html=True)
     render_micro_strip(
         [
-            {"label": "On-Time %", "value": fmt_pct(on_time_pct), "sub": f"{int(f_cube['on_time_orders'].sum()):,} / {ord_sum:,} within SLA", "tone": "teal"},
-            {"label": "Repeat Rate", "value": rep_val, "sub": rep_sub, "tone": "gold"},
-            {"label": "Refund Rate (GMV)", "value": fmt_pct(100.0 * float(f_cube["refunded_gmv_inr"].sum()) / gross_gmv), "sub": f"{int(f_cube['refund_orders'].sum()):,} refunded orders", "tone": "default"},
+            {"label": "On-Time %", "value": fmt_pct(on_time_pct), "sub": f"{on_time_orders:,} / {ord_sum:,} within SLA", "tone": "teal"},
+            {"label": "Repeat Rate", "value": fmt_pct(rep["repeat_rate_pct"]), "sub": f"{rep['buyers_ge2']:,} / {rep['buyers_ge1']:,} buyers (≥2 orders)", "tone": "gold"},
+            {"label": "Refund Rate (GMV)", "value": fmt_pct(100.0 * refund_gmv / gross_gmv), "sub": f"{refund_orders:,} refunded orders", "tone": "default"},
         ]
     )
 
@@ -255,17 +235,15 @@ if page == "Executive Overview":
             "Determines whether midnight grocery delivery covers operating costs and whether free delivery creates durable demand."
         ),
         pills=[
-            ("Post-Launch · 28 Sep – 22 Nov 2026 IST", "ledger-pill-teal"),
+            ("Full Available Dataset · 28 Sep – 22 Nov 2026 IST", "ledger-pill-teal"),
             ("Official cost_sheet.json · Q1–Q12 Verified", "ledger-pill-gold"),
         ],
     )
     render_glossary([("CM", "Contribution margin"), ("GMV", "Gross merchandise value"), ("ITT", "Original group assignment"), ("Break-even", "Zero contribution margin")])
-    if has_filter:
-        render_filter_note(
-            f"Headline KPIs below are locked full-period official benchmarks. "
-            f"Active slice <code>{html.escape(filter_badge)}</code> is live on <strong>Page 5 → Explorer &amp; Drill-Down (M5)</strong> "
-            f"and filters the M2 view on <strong>Page 2</strong>."
-        )
+    render_dataset_scope_note(
+        "Showing the <strong>full available verified dataset</strong> — post-launch benchmarks span 28 Sep – 22 Nov 2026 IST "
+        "(all 4 cities, all hour bands, all 42,000 assigned users, and all 896 eligible store-nights)."
+    )
 
     render_kpi_strip(
         [
@@ -363,9 +341,8 @@ elif page == "Unit Economics & Cities":
         pills=[("Official cost_sheet.json", "ledger-pill-gold"), ("896 Eligible Store-Nights", "ledger-pill-teal")],
     )
     render_glossary([("CM", "Contribution margin"), ("Break-even", "Zero contribution margin"), ("Fixed cost", "₹2,300/store-night"), ("Variable cost", "Rider + packaging")])
-    render_filter_note(
-        f"<strong>City ({html.escape(sel_city)})</strong> and <strong>Hour Band ({html.escape(sel_band)})</strong> filter the M2 Heatmap &amp; Table below. "
-        "Q6/Q7 waterfall, cost stack, break-even, and reconciliation table show full 56-day post-launch Night benchmarks (0 zero-order store-nights)."
+    render_dataset_scope_note(
+        "Showing the <strong>full available 56-day post-launch dataset</strong> — all 4 cities, all 3 hour bands, and all 896 eligible store-nights (0 zero-order store-nights)."
     )
 
     render_kpi_strip(
@@ -386,14 +363,9 @@ elif page == "Unit Economics & Cities":
         )
 
     render_section_header("City × Hour-Band Margin Heatmap & Cost Structure (M2)", "00–03 IST Night (₹58 rider) · 22–23 IST Shoulder (₹42) · 06–21 IST Core (₹34)")
-    m2_view = m2_df.copy()
-    if sel_city != "All Cities":
-        m2_view = m2_view.loc[m2_view["city"] == sel_city]
-    if sel_band != "All Bands":
-        m2_view = m2_view.loc[m2_view["hour_band"] == sel_band]
 
     with st.container(border=True):
-        st.altair_chart(chart_m2_heatmap(m2_view), use_container_width=True)
+        st.altair_chart(chart_m2_heatmap(m2_df), use_container_width=True)
         render_insight(
             "Every city stays strongly positive during Day Core (₹97.30–₹98.46/ord) and Day Shoulder (₹77.77–₹83.14/ord), confirming losses are strictly isolated to the Night (00–03 IST) window."
         )
@@ -415,9 +387,8 @@ elif page == "Unit Economics & Cities":
     with tab_q7:
         rows_html = []
         for row in q7_cities:
-            tr_cls = ' class="row-highlight"' if sel_city != "All Cities" and row["city"] == sel_city else ""
             rows_html.append(
-                f"<tr{tr_cls}><td>{row['rank_worst_to_best']}</td><td><strong>{html.escape(row['city'])}</strong></td>"
+                f"<tr><td>{row['rank_worst_to_best']}</td><td><strong>{html.escape(row['city'])}</strong></td>"
                 f"<td class='num'>{row['delivered_orders']:,}</td><td class='num'>{row['avg_orders_per_store_night']:.2f}</td>"
                 f"<td class='num'>{fmt_inr(row['net_revenue_inr'], 0)}</td><td class='num'>{fmt_inr(row['variable_costs_total_inr'], 0)}</td>"
                 f"<td class='num'>{fmt_inr(row['fixed_night_store_cost_inr'], 0)}</td>"
@@ -442,7 +413,7 @@ elif page == "Unit Economics & Cities":
         )
 
     with tab_m2:
-        m2_display = m2_view[
+        m2_display = m2_df[
             ["city", "hour_band", "delivered_orders", "net_revenue_inr", "rider_cost_inr", "packaging_cost_inr", "variable_cm_inr", "fixed_night_store_cost_inr", "total_cm_inr", "cm_per_order_inr", "on_time_pct", "refund_rate_pct"]
         ].copy()
         st.dataframe(
@@ -467,8 +438,7 @@ elif page == "Unit Economics & Cities":
 
     with tab_drill:
         city_opts = [c["city"] for c in q7_cities]
-        default_idx = city_opts.index(sel_city) if sel_city in city_opts else 0
-        pick = st.selectbox("Select city to inspect Night unit economics", city_opts, index=default_idx, key="p2_city_drill")
+        pick = st.selectbox("Select city to inspect Night unit economics", city_opts, index=0, key="p2_city_drill")
         row = next(c for c in q7_cities if c["city"] == pick)
         po = row["per_order"]
         render_micro_strip(
@@ -492,9 +462,9 @@ elif page == "Experiment & Novelty":
         pills=[("ITT · n = 42,000 Assigned Users", "ledger-pill-teal"), ("100% Treatment Fee Compliance", "ledger-pill-gold")],
     )
     render_glossary([("ITT", "Original group assignment"), ("SRM", "Split-ratio check"), ("CI", "Confidence interval"), ("P-value", "Evidence against null"), ("Novelty decay", "Initial effect fading"), ("Frequency", "Orders per user")])
-    render_filter_note(
-        "Experiment ITT estimates are <strong>locked across all 42,000 assigned users</strong> (including zero-order customers) "
-        "to preserve randomization validity. Sidebar filters do not subset ITT tables or confidence intervals."
+    render_dataset_scope_note(
+        "Showing the <strong>full available ITT cohort</strong> — all 42,000 assigned users (including zero-order customers) across W9–W16 "
+        "to preserve randomization validity."
     )
 
     aov_eff = m4_supp["night_aov_effect_cluster_robust"]
@@ -589,8 +559,8 @@ elif page == "Official vs Scenarios":
         pills=[("Primary Model Locked", "ledger-pill-gold"), ("Static ₹25 Fee ≠ Demand Forecast", "")],
     )
     render_glossary([("Sensitivity", "Assumption impact"), ("Official", "Literal cost_sheet.json"), ("Static fee", "Assumes unchanged volume")])
-    render_filter_note(
-        "All scenario tables and charts represent <strong>full-period locked benchmarks</strong>. "
+    render_dataset_scope_note(
+        "Showing <strong>full-period locked benchmarks</strong> across the entire available dataset. "
         "Hypothetical and sensitivity rows are never mixed into official Q1–Q12 headline figures."
     )
     render_scope_banner(
@@ -688,8 +658,8 @@ elif page == "Official vs Scenarios":
 elif page == "Trends, Q1–Q12 & Audit":
     render_hero(
         title="Trends, Q1–Q12, Drill-Down & Audit",
-        subtitle="Interactive filtered explorer (M5), all 12 official SQL queries & answers (M3), cleaning audit incl. missing values (M1), EDA trends, compact CFO memo (M6), and AI judgment log (M7).",
-        pills=[("M1–M7 Complete", "ledger-pill-teal"), (f"Slice: {filter_badge}" if has_filter else "Use sidebar filters for live drill-down", "")],
+        subtitle="Full post-launch dataset explorer (M5), all 12 official SQL queries & answers (M3), cleaning audit incl. missing values (M1), EDA trends, compact CFO memo (M6), and AI judgment log (M7).",
+        pills=[("M1–M7 Complete", "ledger-pill-teal"), ("Full Dataset · W9–W16 (192 rows)", "")],
     )
 
     tab_exp, tab_q12, tab_m1, tab_trends, tab_memo, tab_ai = st.tabs(
@@ -697,11 +667,11 @@ elif page == "Trends, Q1–Q12 & Audit":
     )
 
     with tab_exp:
-        render_glossary([("AOV", "Average order value"), ("GMV", "Gross merchandise value"), ("CM", "Contribution margin"), ("Multi-filter", "Non-additive repeat rate")])
-        render_section_header("Live Filtered Metrics (M5)", f"Active: {filter_badge}")
-        render_m5_slice_strip()
+        render_glossary([("AOV", "Average order value"), ("GMV", "Gross merchandise value"), ("CM", "Contribution margin"), ("Scope", "Full post-launch dataset")])
+        render_section_header("Full Post-Launch Dataset Summary (M5)", f"All 192 City × Week × Hour-Band × Group rows · W9–W16")
+        render_m5_full_dataset_strip()
         st.markdown('<div style="height:0.65rem;"></div>', unsafe_allow_html=True)
-        drill = f_cube[
+        drill = cube_df[
             ["week_num", "city", "hour_band", "experiment_group", "delivered_orders", "gross_gmv_inr", "net_gmv_inr", "refunded_gmv_inr", "net_revenue_inr", "variable_cm_inr", "on_time_orders"]
         ].copy()
         drill["aov_inr"] = drill["gross_gmv_inr"] / drill["delivered_orders"]

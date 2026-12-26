@@ -123,19 +123,59 @@ html, body, [data-testid="stAppViewContainer"] {{
 }}
 
 [data-testid="stSidebar"] > div:first-child {{
-    padding-top: 1.2rem;
+    padding-top: 0.65rem;
+    padding-bottom: 0.75rem;
+}}
+
+[data-testid="stSidebarUserContent"] {{
+    padding-top: 0.55rem !important;
+    padding-bottom: 0.75rem !important;
 }}
 
 [data-testid="stSidebar"] * {{
     color: {p["text_primary"]};
 }}
 
-[data-testid="stSidebar"] label {{
-    color: {p["text_secondary"]} !important;
-    font-size: 0.72rem !important;
+[data-testid="stSidebar"] [role="radiogroup"] {{
+    gap: 0.12rem !important;
+}}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {{
+    color: {p["text_primary"]} !important;
+    font-size: 0.78rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.01em !important;
+    text-transform: none !important;
+    padding: 0.26rem 0.52rem !important;
+    border-radius: 7px !important;
+    border: 1px solid transparent !important;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin-bottom: 0 !important;
+}}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {{
+    background-color: rgba(22, 73, 85, 0.52) !important;
+    border-color: rgba(131, 220, 224, 0.16) !important;
+}}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {{
+    background-color: rgba(22, 73, 85, 0.85) !important;
+    border-color: rgba(41, 197, 207, 0.42) !important;
+    border-left: 3px solid {p["accent_primary"]} !important;
+}}
+
+[data-testid="stSidebar"] [role="radiogroup"] label p {{
+    font-size: 0.79rem !important;
+    line-height: 1.25 !important;
+    margin: 0 !important;
+    color: {p["text_primary"]} !important;
+}}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) p {{
+    color: {p["accent_secondary"]} !important;
     font-weight: 600 !important;
-    letter-spacing: 0.06em !important;
-    text-transform: uppercase !important;
 }}
 
 /* ---- Headings ---- */
@@ -473,34 +513,35 @@ h1, h2, h3, .ledger-serif {{
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    padding: 0.2rem 0 0.85rem 0;
+    padding: 0.05rem 0 0.55rem 0;
     border-bottom: 1px solid {p["border_subtle"]};
-    margin-bottom: 0.9rem;
+    margin-bottom: 0.45rem;
 }}
 
 .nav-brand-title {{
     font-family: {SERIF_STACK};
-    font-size: 1.08rem;
+    font-size: 1.06rem;
     font-weight: 600;
     color: {p["text_primary"]};
-    line-height: 1.15;
+    line-height: 1.16;
 }}
 
 .nav-brand-sub {{
-    font-size: 0.66rem;
+    font-size: 0.62rem;
     color: {p["accent_secondary"]};
-    letter-spacing: 0.1em;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
-    margin-top: 0.14rem;
+    margin-top: 0.18rem;
+    line-height: 1.25;
 }}
 
 .nav-caption {{
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: {p["text_secondary"]};
-    margin: 0.2rem 0 0.45rem 0;
+    margin: 0.05rem 0 0.36rem 0.08rem;
 }}
 
 /* ---- Executive Decision Callout ---- */
@@ -553,16 +594,110 @@ h1, h2, h3, .ledger-serif {{
 
 .filter-scope-note strong {{ color: {p["accent_secondary"]}; }}
 
-/* ---- Sidebar Meta ---- */
-.sidebar-meta {{
-    font-size: 0.77rem;
-    color: {p["text_secondary"]};
-    line-height: 1.56;
+/* ---- Sidebar Structured Info Cards & Footer ---- */
+.sidebar-divider {{
+    border: 0;
+    border-top: 1px solid rgba(131, 220, 224, 0.14);
+    margin: 0.42rem 0;
 }}
 
-.sidebar-meta code {{
+.sidebar-card {{
+    background-color: rgba(4, 28, 39, 0.46);
+    border: 1px solid rgba(131, 220, 224, 0.14);
+    border-radius: 9px;
+    padding: 0.46rem 0.66rem;
+    margin-bottom: 0.38rem;
+    box-sizing: border-box;
+}}
+
+.sidebar-card-teal {{
+    border-left: 2.5px solid {p["accent_primary"]};
+}}
+
+.sidebar-card-gold {{
+    border-color: rgba(232, 188, 131, 0.26);
+    border-left: 2.5px solid {p["highlight_gold"]};
+}}
+
+.sidebar-card-title {{
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
     color: {p["accent_secondary"]};
-    font-size: 0.74rem;
+    margin: 0 0 0.3rem 0;
+    line-height: 1.2;
+}}
+
+.sidebar-card-title-gold {{
+    color: {p["highlight_gold"]};
+}}
+
+.sidebar-card-body {{
+    font-size: 0.72rem;
+    color: {p["text_secondary"]};
+    line-height: 1.44;
+    margin: 0;
+}}
+
+.sidebar-kv-row {{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding: 0.15rem 0;
+    border-bottom: 1px dashed rgba(131, 220, 224, 0.09);
+    font-size: 0.70rem;
+    line-height: 1.28;
+}}
+
+.sidebar-kv-row:last-child {{
+    border-bottom: none;
+    padding-bottom: 0;
+}}
+
+.sidebar-kv-row .sk {{
+    color: {p["text_secondary"]};
+    flex: 0 1 auto;
+    min-width: 0;
+}}
+
+.sidebar-kv-row .sv {{
+    color: {p["text_primary"]};
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}}
+
+.sidebar-kv-row .sv-gold {{
+    color: {p["highlight_gold"]};
+}}
+
+.sidebar-kv-row .sv-teal {{
+    color: {p["accent_secondary"]};
+}}
+
+.sidebar-card code {{
+    color: {p["accent_secondary"]};
+    font-size: 0.69rem;
+    background: rgba(22, 73, 85, 0.55);
+    padding: 0.04rem 0.26rem;
+    border-radius: 4px;
+}}
+
+.sidebar-foot {{
+    margin-top: 0.36rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid rgba(131, 220, 224, 0.14);
+    font-size: 0.65rem;
+    color: {p["text_secondary"]};
+    line-height: 1.36;
+}}
+
+.sidebar-foot strong {{
+    color: {p["text_primary"]};
+    font-weight: 600;
 }}
 
 /* ---- Financial Ledger Table ---- */
