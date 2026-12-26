@@ -36,9 +36,12 @@
 
 ## Dashboard Status & Setup
 
-### Current Implementation Status
-- **Implemented & runnable:** **Page 1 — Executive Overview** (`app/dashboard.py`, Midnight Ocean theme, 4 primary KPIs, Night Margin Bridge, City Night CM chart & Q7 reconciliation table, Weekly Novelty Decay chart, Order Lift vs Variable CM chart, Executive Decision Brief, and City Highlight filter).
-- **Not yet implemented (planned next):** `Unit Economics & Cities`, `Experiment & Novelty`, `Official vs Scenarios`, and `Trends, Q1–Q12 & Audit` (currently marked `Planned` in the sidebar).
+### Current Implementation Status — All 5 Pages Live (M1–M7 Complete)
+1. **Executive Overview:** 4 primary KPIs, dominant Night Margin Bridge, City Night CM chart, Weekly Novelty Decay, Order Lift vs Variable CM chart, and 2×2 Executive Decision Brief.
+2. **Unit Economics & Cities (M2, Q6, Q7):** Night vs Day P&L, City × Hour Band margin build-up (`margin_by_city_hour_band.csv`), Orders/Store-Night vs Break-Even, and Q7 city reconciliation table.
+3. **Experiment & Novelty (M4, Q12):** Randomization & balance checks, conversion (`+1.67%`, NS), frequency (`+12.97%`), user-clustered Night AOV (`+₹0.99`, `+0.21%`, NS), variable CM/user (`−30.96%`; `−33.13%` refund-adj), W9–W16 novelty decay, OLS-HC1 sensitivity, city forest plot, and daytime spillover check.
+4. **Official vs Scenarios:** Strict separation of official `cost_sheet.json` baseline vs `−22%` / `−100%` refund sensitivities, Q9 `+6.0h` event-time sensitivity, and static-volume `₹25`-fee illustration (explicitly labeled **not** a demand forecast).
+5. **Trends, Q1–Q12 & Audit (M1, M3, M5, M6, M7):** Live 4-dimension filtered explorer & drill-down (`City`, `Hour Band`, `Experiment Group`, `Weeks W9–W16` via deployment-safe `reports/dashboard_cube.csv`), all 12 SQL queries & verified answers ([docs/official_queries_and_answers.md](docs/official_queries_and_answers.md)), Phase 2 cleaning audit ([reports/cleaning_audit_summary.json](reports/cleaning_audit_summary.json)), 16-week & hourly IST trends, one-page CFO memo ([docs/cfo_memo.md](docs/cfo_memo.md)), and honest AI judgment log ([docs/ai_judgment.md](docs/ai_judgment.md)).
 
 ### Run Locally
 ```bash

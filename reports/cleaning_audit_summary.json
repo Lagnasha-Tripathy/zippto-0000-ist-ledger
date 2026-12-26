@@ -1,0 +1,160 @@
+{
+  "generated_at_utc": "2026-12-23T18:02:28.134640+00:00",
+  "raw_dir": "data/raw/1797833337810-zippto_night_owl_v1.1",
+  "clean_dir": "data/cleaned",
+  "definitions": {
+    "timezone": "Asia/Kolkata",
+    "night_rule": "order_hour_ist in {0, 1, 2, 3} (00:00 inclusive to 04:00 exclusive IST)",
+    "launch_timestamp_ist": "2026-09-28 00:00:00+05:30",
+    "on_time_rule": "delivered_minutes <= promised_minutes (delivered orders only)",
+    "refund_attribution": "Original delivered order IST timestamp via -R suffix linkage",
+    "dedup_tie_breaker": "app over legacy_pos, canonical city string, no whitespace, then raw strings"
+  },
+  "raw_counts": {
+    "orders_rows": 340249,
+    "unique_order_ids": 336547,
+    "status_counts": {
+      "DELIVERED": 321328,
+      "REFUNDED": 10128,
+      "CANCELLED": 8793
+    },
+    "utc_rows_legacy_pos": 102224,
+    "utc_rows_ending_with_z": 102224,
+    "ist_app_rows": 238025,
+    "city_distinct_raw": 13,
+    "city_whitespace_padded_rows": 20665,
+    "city_mismatch_vs_store_raw": 102359,
+    "customers_rows": 42000,
+    "experiment_assignment_rows": 42000,
+    "stores_rows": 28,
+    "night_enabled_stores": 16,
+    "riders_rows": 240,
+    "cost_rider_by_hour_rows": 24
+  },
+  "duplicates": {
+    "exact_full_row_duplicates": 1133,
+    "exact_full_row_duplicates_by_status": {
+      "CANCELLED": 38,
+      "DELIVERED": 1053,
+      "REFUNDED": 42
+    },
+    "duplicate_order_id_rows_removed": 3702,
+    "duplicate_order_id_unique_ids": 3702,
+    "duplicate_order_id_rows_by_status": {
+      "CANCELLED": 102,
+      "DELIVERED": 3477,
+      "REFUNDED": 123
+    },
+    "duplicate_order_id_rows_nontest": 3685,
+    "duplicate_order_id_rows_test": 17,
+    "substantive_field_conflicts": {
+      "customer_id": 0,
+      "store_id": 0,
+      "rider_id": 0,
+      "city": 0,
+      "created_at_ist": 0,
+      "status": 0,
+      "gmv": 0,
+      "discount": 0,
+      "delivery_fee": 0,
+      "promo_code": 0,
+      "promised_minutes": 0,
+      "delivered_minutes": 0,
+      "is_test": 0
+    },
+    "raw_formatting_field_diffs": {
+      "city_raw": 1794,
+      "created_at_raw": 1547,
+      "source_system": 1547
+    }
+  },
+  "test_orders": {
+    "raw_test_rows": 917,
+    "unique_test_order_ids_excluded_after_dedup": 900,
+    "test_duplicate_rows_removed_in_dedup": 17,
+    "raw_test_by_status": {
+      "DELIVERED": 886,
+      "CANCELLED": 31
+    },
+    "unique_test_by_status": {
+      "DELIVERED": 870,
+      "CANCELLED": 30
+    },
+    "nontest_qa_id_or_t_prefix_leaks": 0
+  },
+  "after_cleaning_counts": {
+    "deduped_all_rows_incl_test": 336547,
+    "clean_nontest_all_events": 335647,
+    "delivered_orders": 316981,
+    "cancelled_orders": 8661,
+    "refund_rows": 10005,
+    "excluded_test_orders_unique": 900,
+    "delivered_night_orders_all_time": 29343,
+    "delivered_night_orders_since_launch": 29343,
+    "delivered_night_orders_pre_launch": 0,
+    "delivered_night_on_day_only_stores": 0,
+    "delivered_date_min_ist": "2026-08-03",
+    "delivered_date_max_ist": "2026-11-22",
+    "delivered_ts_min_ist": "2026-08-03 06:00:31+05:30",
+    "delivered_ts_max_ist": "2026-11-22 23:59:33+05:30",
+    "delivered_since_launch_date_min_ist": "2026-09-28",
+    "delivered_since_launch_date_max_ist": "2026-11-22",
+    "night_delivered_ts_min_ist": "2026-09-28 00:00:28+05:30",
+    "night_delivered_ts_max_ist": "2026-11-22 03:58:17+05:30"
+  },
+  "refund_linkage": {
+    "total_unique_refund_rows": 10005,
+    "refunds_without_r_suffix": 0,
+    "matched_to_delivered": 10005,
+    "unmatched_to_delivered": 0,
+    "overlap_with_cancelled": 0,
+    "multiple_refunds_per_order_id": 0,
+    "customer_mismatch": 0,
+    "store_mismatch": 0,
+    "rider_mismatch": 0,
+    "city_mismatch": 0,
+    "non_negative_refund_gmv": 0,
+    "refund_exceeds_orig_gmv": 0,
+    "full_refunds_within_0_01": 66,
+    "partial_refunds": 9939,
+    "refund_lag_hours_min": 6.0,
+    "refund_lag_hours_median": 6.0,
+    "refund_lag_hours_max": 6.0,
+    "reclassified_event_night_to_order_day": 2946,
+    "reclassified_event_day_to_order_night": 1357,
+    "reclassified_event_postlaunch_to_prelaunch": 33
+  },
+  "customers_experiment": {
+    "total_assigned_customers": 42000,
+    "experiment_group_counts": {
+      "free_delivery": 21098,
+      "control": 20902
+    },
+    "customers_with_zero_order_events": 1598,
+    "customers_with_zero_delivered_orders": 1666,
+    "signup_date_min": "2025-06-30",
+    "signup_date_max": "2026-08-03",
+    "assigned_at_unique": [
+      "2026-09-28"
+    ]
+  },
+  "validation_checks": {
+    "raw_files_unchanged_sha256": true,
+    "row_count_reconciliation": true,
+    "primary_keys_unique": true,
+    "no_overlap_delivered_cancelled": true,
+    "all_timestamps_tz_aware_ist": true,
+    "derived_night_flag_exact": true,
+    "derived_since_launch_exact": true,
+    "delivered_is_on_time_exact_no_nulls": true,
+    "zero_test_rows_in_clean_tables": true,
+    "canonical_city_matches_stores": true,
+    "referential_integrity_clean_tables": true,
+    "all_refunds_linked_to_delivered": true,
+    "all_assigned_customers_preserved": true,
+    "night_delivered_only_night_enabled_postlaunch": true,
+    "no_negative_gmv_in_delivered_or_cancelled": true,
+    "all_refund_gmv_negative": true,
+    "no_discount_gt_gmv_in_clean_orders": true
+  }
+}

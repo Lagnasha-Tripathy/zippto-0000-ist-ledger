@@ -1,0 +1,179 @@
+{
+  "generated_at_utc": "2026-12-26T14:37:02.510539+00:00",
+  "post_launch_range_ist": [
+    "2026-09-28",
+    "2026-11-22"
+  ],
+  "weeks_post_launch": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "cities": [
+    "Bengaluru",
+    "Gurugram",
+    "Hyderabad",
+    "Mumbai"
+  ],
+  "hour_bands": [
+    "Night (00\u201303 IST)",
+    "Day Shoulder (22\u201323 IST)",
+    "Day Core (06\u201321 IST)"
+  ],
+  "experiment_groups": [
+    "control",
+    "free_delivery"
+  ],
+  "eligible_store_nights_by_city": {
+    "Bengaluru": 224,
+    "Gurugram": 224,
+    "Hyderabad": 224,
+    "Mumbai": 224
+  },
+  "fixed_cost_per_store_night_inr": 2300.0,
+  "cube_row_count": 192,
+  "cube_delivered_orders_sum": 173726,
+  "exact_repeat_rates": {
+    "overall_post_launch": {
+      "buyers_ge1": 37580,
+      "buyers_ge2": 31717,
+      "repeat_rate_pct": 84.39861628525811
+    },
+    "by_band": {
+      "Day Core (06\u201321 IST)": {
+        "buyers_ge1": 35593,
+        "buyers_ge2": 27660,
+        "repeat_rate_pct": 77.71190964515495
+      },
+      "Day Shoulder (22\u201323 IST)": {
+        "buyers_ge1": 11527,
+        "buyers_ge2": 2513,
+        "repeat_rate_pct": 21.800988982389175
+      },
+      "Night (00\u201303 IST)": {
+        "buyers_ge1": 8968,
+        "buyers_ge2": 7687,
+        "repeat_rate_pct": 85.71587867975022
+      }
+    },
+    "by_city_night": {
+      "Bengaluru": {
+        "buyers_ge1": 3089,
+        "buyers_ge2": 2655,
+        "repeat_rate_pct": 85.95014567821302
+      },
+      "Gurugram": {
+        "buyers_ge1": 1583,
+        "buyers_ge2": 1359,
+        "repeat_rate_pct": 85.84965255843335
+      },
+      "Hyderabad": {
+        "buyers_ge1": 1560,
+        "buyers_ge2": 1321,
+        "repeat_rate_pct": 84.67948717948718
+      },
+      "Mumbai": {
+        "buyers_ge1": 2736,
+        "buyers_ge2": 2352,
+        "repeat_rate_pct": 85.96491228070175
+      }
+    },
+    "by_city_all_bands": {
+      "Bengaluru": {
+        "buyers_ge1": 12818,
+        "buyers_ge2": 10793,
+        "repeat_rate_pct": 84.20190357310032
+      },
+      "Gurugram": {
+        "buyers_ge1": 6776,
+        "buyers_ge2": 5711,
+        "repeat_rate_pct": 84.28276269185359
+      },
+      "Hyderabad": {
+        "buyers_ge1": 6702,
+        "buyers_ge2": 5619,
+        "repeat_rate_pct": 83.84064458370636
+      },
+      "Mumbai": {
+        "buyers_ge1": 11284,
+        "buyers_ge2": 9594,
+        "repeat_rate_pct": 85.02304147465438
+      }
+    },
+    "by_group_night": {
+      "control": {
+        "buyers_ge1": 4426,
+        "buyers_ge2": 3685,
+        "repeat_rate_pct": 83.25802078626299
+      },
+      "free_delivery": {
+        "buyers_ge1": 4542,
+        "buyers_ge2": 4002,
+        "repeat_rate_pct": 88.11096433289299
+      }
+    },
+    "by_group_all_bands": {
+      "control": {
+        "buyers_ge1": 18698,
+        "buyers_ge2": 15773,
+        "repeat_rate_pct": 84.35661568082148
+      },
+      "free_delivery": {
+        "buyers_ge1": 18882,
+        "buyers_ge2": 15944,
+        "repeat_rate_pct": 84.44020760512657
+      }
+    }
+  },
+  "m4_supplemental_metrics": {
+    "night_aov_effect_cluster_robust": {
+      "n_orders_treatment": 15754,
+      "n_orders_control": 13589,
+      "n_buyers_treatment": 4542,
+      "n_buyers_control": 4426,
+      "mean_treatment": 475.5359407134696,
+      "mean_control": 474.54272205460296,
+      "abs_diff": 0.9932186588666241,
+      "se_cluster_robust": 2.653179442830211,
+      "z_stat": 0.37435035219748786,
+      "p_value_two_sided": 0.7081436751664743,
+      "diff_ci95_low": -4.206917493602637,
+      "diff_ci95_high": 6.193354811335885,
+      "pct_lift": 0.20930015627809162,
+      "pct_lift_delta_ci95_low": -0.887737677390199,
+      "pct_lift_delta_ci95_high": 1.3063379899463712
+    },
+    "day_aov_effect_cluster_robust": {
+      "n_orders_treatment": 72871,
+      "n_orders_control": 71512,
+      "n_buyers_treatment": 18265,
+      "n_buyers_control": 18087,
+      "mean_treatment": 576.5432745536633,
+      "mean_control": 574.0346546034232,
+      "abs_diff": 2.5086199502401314,
+      "se_cluster_robust": 1.4329073819182574,
+      "z_stat": 1.7507202362805887,
+      "p_value_two_sided": 0.07999411191721556,
+      "diff_ci95_low": -0.29982691150123353,
+      "diff_ci95_high": 5.317066811981496,
+      "pct_lift": 0.4370154188640729,
+      "pct_lift_delta_ci95_low": -0.053287993698614144,
+      "pct_lift_delta_ci95_high": 0.92731883142676
+    },
+    "night_var_cm_ref22_per_user": {
+      "mean_treatment": 25.708060384870606,
+      "mean_control": 38.44217255764999,
+      "abs_diff": -12.734112172779383,
+      "se_diff": 0.8228361758098844,
+      "t_stat": -15.475877880849989,
+      "p_value_two_sided": 5.0479914236538105e-54,
+      "pct_change": -33.125370720613176
+    }
+  },
+  "note": "Multi-dimensional distinct-user repeat rates cannot be summed from aggregate cube rows; exact repeat rates are precomputed for single-dimension slices above."
+}

@@ -1,0 +1,64 @@
+{
+  "generated_at_utc": "2026-12-26T14:37:02.519650+00:00",
+  "is_demand_forecast": false,
+  "disclaimer": "Static-volume arithmetic illustration assuming unchanged observed order volume if \u20b925 delivery fee applied to every Night order. This is NOT a demand forecast.",
+  "all_25_inr_fee": {
+    "overall_night": {
+      "delivered_orders_unchanged": 29343,
+      "actual_official_cm_per_order_inr": -21.521774515216574,
+      "hypothetical_total_cm_inr": -237663.42959999992,
+      "hypothetical_cm_per_order_inr": -8.099493221551986,
+      "hypothetical_breakeven_orders_per_sn": 37.01801669481776
+    },
+    "by_city": [
+      {
+        "city": "Hyderabad",
+        "delivered_orders_unchanged": 5061,
+        "avg_orders_per_store_night": 22.59375,
+        "actual_official_cm_per_order_inr": -52.14308919185932,
+        "hypothetical_net_revenue_inr": 646643.8256000001,
+        "hypothetical_variable_cm_inr": 317678.8256000001,
+        "fixed_night_store_cost_inr": 515200.0,
+        "hypothetical_total_cm_inr": -197521.1743999999,
+        "hypothetical_cm_per_order_inr": -39.028092155700435,
+        "hypothetical_breakeven_orders_per_sn": 36.64172447759136
+      },
+      {
+        "city": "Gurugram",
+        "delivered_orders_unchanged": 5239,
+        "avg_orders_per_store_night": 23.388392857142858,
+        "actual_official_cm_per_order_inr": -50.65469589616339,
+        "hypothetical_net_revenue_inr": 661705.0482000001,
+        "hypothetical_variable_cm_inr": 321170.0482000001,
+        "fixed_night_store_cost_inr": 515200.0,
+        "hypothetical_total_cm_inr": -194029.95179999992,
+        "hypothetical_cm_per_order_inr": -37.03568463447221,
+        "hypothetical_breakeven_orders_per_sn": 37.518131181698394
+      },
+      {
+        "city": "Mumbai",
+        "delivered_orders_unchanged": 8973,
+        "avg_orders_per_store_night": 40.058035714285715,
+        "actual_official_cm_per_order_inr": -9.40840082469631,
+        "hypothetical_net_revenue_inr": 1136673.4194,
+        "hypothetical_variable_cm_inr": 553428.4194,
+        "fixed_night_store_cost_inr": 515200.0,
+        "hypothetical_total_cm_inr": 38228.41940000001,
+        "hypothetical_cm_per_order_inr": 4.260383305471973,
+        "hypothetical_breakeven_orders_per_sn": 37.2910014674971
+      },
+      {
+        "city": "Bengaluru",
+        "delivered_orders_unchanged": 10070,
+        "avg_orders_per_store_night": 44.955357142857146,
+        "actual_official_cm_per_order_inr": -1.769187964250247,
+        "hypothetical_net_revenue_inr": 1285409.2772,
+        "hypothetical_variable_cm_inr": 630859.2771999999,
+        "fixed_night_store_cost_inr": 515200.0,
+        "hypothetical_total_cm_inr": 115659.2771999999,
+        "hypothetical_cm_per_order_inr": 11.485529016881816,
+        "hypothetical_breakeven_orders_per_sn": 36.7134174562631
+      }
+    ]
+  }
+}

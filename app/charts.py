@@ -423,3 +423,259 @@ def chart_lift_vs_margin(econ_impact: dict[str, Any], q12_itt: dict[str, Any]) -
             subtitle="8-wk ITT (n = 42,000) · Error bars = Delta 95% CI",
         ),
     )
+
+
+def chart_orders_vs_breakeven(cities_ranked: list[dict[str, Any]], breakeven: float) -> alt.Chart:
+    """City actual orders per store-night vs current-mix break-even target."""
+    order = [c["city"] for c in cities_ranked]
+    df = pd.DataFrame(
+        [
+            {
+                "city": c["city"],
+                "orders_per_sn": float(c["avg_orders_per_store_night"]),
+                "fixed_per_order": float(c["per_order"]["fixed_night_store_cost_inr"]),
+                "status": "Near Break-Even" if float(c["avg_orders_per_store_night"]) >= 38 else "Below Density Threshold",
+            }
+            for c in cities_ranked
+        ]
+    )
+    be_rule = alt.Chart(pd.DataFrame({"y": [breakeven]})).mark_rule(
+        color=PALETTE["highlight_gold"], strokeDash=[5, 4], strokeWidth=1.8
+    ).encode(y="y:Q")
+    be_text = alt.Chart(pd.DataFrame({"y": [breakeven], "txt": [f"Break-even: {breakeven:.2f}"]})).mark_text(
+        align="right", dx=-4, dy=-8, fontSize=11, fontWeight=600, color=PALETTE["highlight_gold"]
+    ).encode(y="y:Q", text="txt:N", x=alt.value(500))
+    bars = (
+        alt.Chart(df)
+        .mark_bar(cornerRadiusTopLeft=3, cornerRadiusTopRight=3)
+        .encode(
+            x=alt.X("city:N", sort=order, scale=alt.Scale(domain=order, paddingInner=0.38), title=None, axis=alt.Axis(labelAngle=0)),
+            y=alt.Y("orders_per_sn:Q", title="Avg Orders / Store-Night", scale=alt.Scale(domain=[0, 56])),
+            color=alt.Color(
+                "status:N",
+                scale=alt.Scale(domain=["Near Break-Even", "Below Density Threshold"], range=[PALETTE["accent_primary"], PALETTE["negative"]]),
+                legend=alt.Legend(title=None),
+            ),
+            tooltip=[
+                alt.Tooltip("city:N", title="City"),
+                alt.Tooltip("orders_per_sn:Q", title="Orders / Store-Night", format=".2f"),
+                alt.Tooltip("fixed_per_order:Q", title="Fixed Cost / Order (INR)", format=".2f"),
+            ],
+        )
+    )
+    labels = alt.Chart(df).mark_text(dy=-8, fontSize=11.5, fontWeight=600, color=PALETTE["text_primary"]).encode(
+        x=alt.X("city:N", sort=order, scale=alt.Scale(domain=order)),
+        y="orders_per_sn:Q",
+        text=alt.Text("orders_per_sn:Q", format=".2f"),
+    )
+    return (bars + be_rule + labels).properties(
+        height=255,
+        title=alt.TitleParams(
+            "Orders / Store-Night vs Break-Even",
+            subtitle=f"Dashed gold line = {breakeven:.2f} orders/store-night required at current fee mix",
+        ),
+    )
+
+
+def chart_m2_city_hour_band(m2_df: pd.DataFrame) -> alt.Chart:
+    """M2 contribution margin per order across all City × Hour Band combinations."""
+    band_order = ["Night (00–03 IST)", "Day Shoulder (22–23 IST)", "Day Core (06–21 IST)"]
+    zero = alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color=PALETTE["zero_line"], strokeWidth=1.1).encode(y="y:Q")
+    bars = (
+        alt.Chart(m2_df)
+        .mark_bar(cornerRadius=3)
+        .encode(
+            x=alt.X("city:N", title=None, axis=alt.Axis(labelAngle=0)),
+            xOffset=alt.XOffset("hour_band:N", sort=band_order),
+            y=alt.Y("cm_per_order_inr:Q", title="CM / Order (INR)", scale=alt.Scale(domain=[-64, 112])),
+            color=alt.Color(
+                "hour_band:N",
+                sort=band_order,
+                scale=alt.Scale(domain=band_order, range=[PALETTE["negative"], PALETTE["highlight_gold"], PALETTE["accent_primary"]]),
+                legend=alt.Legend(title=None),
+            ),
+            tooltip=[
+                alt.Tooltip("city:N", title="City"),
+                alt.Tooltip("hour_band:N", title="Hour Band"),
+                alt.Tooltip("delivered_orders:Q", title="Orders", format=","),
+                alt.Tooltip("net_revenue_inr:Q", title="Net Revenue (INR)", format=",.2f"),
+                alt.Tooltip("fixed_night_store_cost_inr:Q", title="Fixed Cost (INR)", format=",.2f"),
+                alt.Tooltip("cm_per_order_inr:Q", title="CM / Order (INR)", format=".2f"),
+            ],
+        )
+    )
+    return (zero + bars).properties(
+        height=280,
+        title=alt.TitleParams(
+            "Contribution Margin / Order by City & Hour Band (M2)",
+            subtitle="Fixed night store cost (₹2,300 × 224 store-nights/city) applies exclusively to Night (00–03 IST)",
+        ),
+    )
+
+
+def chart_city_lift_forest(city_lift: list[dict[str, Any]]) -> alt.Chart:
+    """City-level Q12 night order % lift with Delta 95% confidence intervals."""
+    df = pd.DataFrame(
+        [
+            {
+                "city": c["city"],
+                "lift": float(c["pct_lift"]),
+                "ci_lo": float(c["pct_lift_delta_ci95_low"]),
+                "ci_hi": float(c["pct_lift_delta_ci95_high"]),
+                "p_val": float(c["p_value_two_sided"]),
+                "sig": "p < 0.05" if float(c["p_value_two_sided"]) < 0.05 else "NS (p ≥ 0.05)",
+            }
+            for c in city_lift
+        ]
+    ).sort_values("lift", ascending=False)
+    order = df["city"].tolist()
+    zero = alt.Chart(pd.DataFrame({"x": [0]})).mark_rule(color=PALETTE["zero_line"], strokeDash=[4, 3]).encode(x="x:Q")
+    err = alt.Chart(df).mark_rule(color=PALETTE["text_secondary"], strokeWidth=2.0).encode(
+        y=alt.Y("city:N", sort=order, scale=alt.Scale(domain=order), title=None),
+        x=alt.X("ci_lo:Q", title="Night Order % Lift vs Control (95% CI)", scale=alt.Scale(domain=[-6, 38])),
+        x2="ci_hi:Q",
+    )
+    pts = alt.Chart(df).mark_circle(size=120, stroke=PALETTE["bg_section"], strokeWidth=1.5).encode(
+        y=alt.Y("city:N", sort=order, scale=alt.Scale(domain=order)),
+        x="lift:Q",
+        color=alt.Color(
+            "sig:N",
+            scale=alt.Scale(domain=["p < 0.05", "NS (p ≥ 0.05)"], range=[PALETTE["accent_primary"], PALETTE["highlight_gold"]]),
+            legend=alt.Legend(title=None),
+        ),
+        tooltip=[
+            alt.Tooltip("city:N", title="City"),
+            alt.Tooltip("lift:Q", title="Lift (%)", format="+.2f"),
+            alt.Tooltip("ci_lo:Q", title="95% CI Low", format="+.2f"),
+            alt.Tooltip("ci_hi:Q", title="95% CI High", format="+.2f"),
+            alt.Tooltip("p_val:Q", title="p-value", format=".4f"),
+        ],
+    )
+    lbls = alt.Chart(df).mark_text(dy=-13, fontSize=11, fontWeight=600, color=PALETTE["text_primary"]).encode(
+        y=alt.Y("city:N", sort=order, scale=alt.Scale(domain=order)),
+        x="lift:Q",
+        text=alt.Text("lift:Q", format="+.1f"),
+    )
+    return (zero + err + pts + lbls).properties(
+        height=230,
+        title=alt.TitleParams(
+            "City-Level Night Order Lift (Delta 95% CI)",
+            subtitle="All 42,000 assigned users · Hyderabad crosses 0% (p = 0.0557)",
+        ),
+    )
+
+
+def chart_scenario_comparison(cities_ranked: list[dict[str, Any]], static_by_city: list[dict[str, Any]]) -> alt.Chart:
+    """Official vs Refund (−22%, −100%) vs Static-Volume ₹25 Fee by city."""
+    static_map = {r["city"]: r["hypothetical_cm_per_order_inr"] for r in static_by_city}
+    city_order = [c["city"] for c in cities_ranked]
+    scen_order = [
+        "Official Primary",
+        "Refund −22% Margin",
+        "Refund −100% Stress",
+        "Static ₹25 Fee (Not Forecast)",
+    ]
+    rows = []
+    for c in cities_ranked:
+        city = c["city"]
+        rows.append({"city": city, "scenario": scen_order[0], "cm": float(c["cm_per_order_inr"])})
+        rows.append({"city": city, "scenario": scen_order[1], "cm": float(c["refund_adjusted_sensitivity"]["margin_22pct_impact"]["contribution_margin_per_order_inr"])})
+        rows.append({"city": city, "scenario": scen_order[2], "cm": float(c["refund_adjusted_sensitivity"]["full_100pct_gmv_stress_test"]["contribution_margin_per_order_inr"])})
+        rows.append({"city": city, "scenario": scen_order[3], "cm": float(static_map[city])})
+    df = pd.DataFrame(rows)
+
+    zero = alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color=PALETTE["zero_line"], strokeDash=[4, 3], strokeWidth=1.2).encode(y="y:Q")
+    bars = (
+        alt.Chart(df)
+        .mark_bar(cornerRadius=2)
+        .encode(
+            x=alt.X("city:N", sort=city_order, scale=alt.Scale(domain=city_order), title=None, axis=alt.Axis(labelAngle=0)),
+            xOffset=alt.XOffset("scenario:N", sort=scen_order),
+            y=alt.Y("cm:Q", title="Night CM / Order (INR)", scale=alt.Scale(domain=[-72, 22])),
+            color=alt.Color(
+                "scenario:N",
+                sort=scen_order,
+                scale=alt.Scale(
+                    domain=scen_order,
+                    range=[PALETTE["accent_primary"], PALETTE["highlight_gold"], PALETTE["negative"], PALETTE["accent_secondary"]],
+                ),
+                legend=alt.Legend(title=None),
+            ),
+            tooltip=[
+                alt.Tooltip("city:N", title="City"),
+                alt.Tooltip("scenario:N", title="Model"),
+                alt.Tooltip("cm:Q", title="Night CM / Order (INR)", format="+.2f"),
+            ],
+        )
+    )
+    return (zero + bars).properties(
+        height=290,
+        title=alt.TitleParams(
+            "Official Night CM vs Refund & Static ₹25-Fee Scenarios",
+            subtitle="Static ₹25-fee scenario assumes unchanged observed volume (NOT a demand forecast)",
+        ),
+    )
+
+
+def chart_weekly_orders_16w(weekly: list[dict[str, Any]]) -> alt.Chart:
+    """EDA 16-week stacked Day vs Night delivered orders."""
+    order = [f"W{w['week_num']}" for w in weekly]
+    rows = []
+    for w in weekly:
+        rows.append({"week": f"W{w['week_num']}", "band": "Day", "orders": int(w["day"])})
+        rows.append({"week": f"W{w['week_num']}", "band": "Night", "orders": int(w["night"])})
+    df = pd.DataFrame(rows)
+    bars = (
+        alt.Chart(df)
+        .mark_bar(cornerRadius=1)
+        .encode(
+            x=alt.X("week:N", sort=order, scale=alt.Scale(domain=order), title="Week (IST, W9 = Launch)", axis=alt.Axis(labelAngle=0)),
+            y=alt.Y("orders:Q", title="Delivered Orders"),
+            color=alt.Color("band:N", scale=alt.Scale(domain=["Day", "Night"], range=[PALETTE["accent_primary"], PALETTE["highlight_gold"]]), legend=alt.Legend(title=None)),
+            tooltip=[alt.Tooltip("week:N"), alt.Tooltip("band:N"), alt.Tooltip("orders:Q", format=",")],
+        )
+    )
+    return bars.properties(
+        height=245,
+        title=alt.TitleParams(
+            "Weekly Delivered Orders (Weeks 1–16, IST)",
+            subtitle="Night Owl launched Week 9 (28 Sep 2026) · Day demand remains steady",
+        ),
+    )
+
+
+def chart_hourly_ist(hourly: list[dict[str, Any]]) -> alt.Chart:
+    """EDA post-launch hourly IST demand highlighting 04–05 zero-order gap."""
+    df = pd.DataFrame(
+        [
+            {
+                "hour": f"{int(h['hour']):02d}",
+                "orders": int(h["post_orders"]),
+                "band": "Night (00–03)" if int(h["hour"]) < 4 else ("Closed (04–05)" if int(h["hour"]) in (4, 5) else "Day (06–23)"),
+            }
+            for h in hourly
+        ]
+    )
+    order = [f"{i:02d}" for i in range(24)]
+    bars = (
+        alt.Chart(df)
+        .mark_bar(cornerRadiusTopLeft=2, cornerRadiusTopRight=2)
+        .encode(
+            x=alt.X("hour:N", sort=order, scale=alt.Scale(domain=order), title="Hour of Day (IST)", axis=alt.Axis(labelAngle=0)),
+            y=alt.Y("orders:Q", title="Delivered Orders (56 Days)"),
+            color=alt.Color(
+                "band:N",
+                scale=alt.Scale(domain=["Night (00–03)", "Day (06–23)", "Closed (04–05)"], range=[PALETTE["highlight_gold"], PALETTE["accent_primary"], PALETTE["text_secondary"]]),
+                legend=alt.Legend(title=None),
+            ),
+            tooltip=[alt.Tooltip("hour:N", title="IST Hour"), alt.Tooltip("band:N", title="Band"), alt.Tooltip("orders:Q", format=",")],
+        )
+    )
+    return bars.properties(
+        height=240,
+        title=alt.TitleParams(
+            "Hourly Post-Launch Demand (IST)",
+            subtitle="Zero orders observed during 04:00–05:59 IST",
+        ),
+    )
+
